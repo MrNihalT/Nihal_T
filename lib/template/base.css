@@ -518,27 +518,6 @@ html:not(.js) .design-dock {
 }
 
 /* Design-specific adaptations */
-[data-design="brutalist"] .card-3d__face {
-    border-radius: 0;
-    border: 3px solid #000;
-    box-shadow: 8px 8px 0 #000;
-}
-[data-design="brutalist"] .card-3d {
-    border-radius: 0;
-}
-[data-design="brutalist"] .card-3d-btn {
-    border-radius: 0;
-    border: 2px solid #000;
-    box-shadow: 3px 3px 0 #000;
-    background: var(--br-yellow, #fff200);
-    color: #000;
-}
-[data-design="brutalist"] .card-3d-chip {
-    border-radius: 0;
-    border: 2px solid #000;
-    box-shadow: 2px 2px 0 #000;
-}
-
 [data-design="blueprint"] .card-3d__face {
     border: 1.5px solid var(--bp-blue, #0d3b66);
     box-shadow: 0 12px 30px rgba(13, 59, 102, 0.18);

@@ -1,16 +1,9 @@
 @import "@fontsource-variable/archivo/standard.css";
 @import "@fontsource-variable/chivo-mono";
 @import "@fontsource-variable/fira-code";
-@import "@fontsource-variable/sora";
+@import "@fontsource-variable/syne";
+@import "@fontsource-variable/manrope";
 @import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource-variable/bodoni-moda/standard.css";
-@import "@fontsource-variable/bodoni-moda/standard-italic.css";
-@import "@fontsource-variable/newsreader/standard.css";
-@import "@fontsource-variable/newsreader/standard-italic.css";
-@import "@fontsource/ibm-plex-mono/latin-400.css";
-@import "@fontsource/ibm-plex-mono/latin-600.css";
-@import "@fontsource/ibm-plex-sans/latin-400.css";
-@import "@fontsource/ibm-plex-sans/latin-600.css";
 @import "../lib/template/tokens.css";
 @import "../lib/template/base.css";
 @import "../lib/template/panels.css";
@@ -90,32 +83,32 @@
   .design-options a:is(:hover, :focus-visible) {
     padding-inline-start: 20px;
   }
-  :is(.bp-menu-btn, .br-menu-btn, .os-start) {
+  :is(.bp-menu-btn, .gn-menu-btn, .os-start) {
     transition:
       color 180ms,
       background-color 180ms;
   }
-  :is(.bp-nav, .br-nav, .os-startmenu).is-open {
+  :is(.bp-nav, .gn-nav, .os-startmenu).is-open {
     animation: menu-drop 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .choose-design[open] .design-options > a,
-  :is(.bp-nav, .br-nav, .os-startmenu).is-open li {
+  :is(.bp-nav, .gn-nav, .os-startmenu).is-open li {
     animation: menu-item 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: calc(var(--menu-index, 0) * 32ms);
   }
-  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(2) {
+  :is(.design-options > a, .bp-nav li, .gn-nav li, .os-startmenu li):nth-child(2) {
     --menu-index: 1;
   }
-  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(3) {
+  :is(.design-options > a, .bp-nav li, .gn-nav li, .os-startmenu li):nth-child(3) {
     --menu-index: 2;
   }
-  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(4) {
+  :is(.design-options > a, .bp-nav li, .gn-nav li, .os-startmenu li):nth-child(4) {
     --menu-index: 3;
   }
-  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(5) {
+  :is(.design-options > a, .bp-nav li, .gn-nav li, .os-startmenu li):nth-child(5) {
     --menu-index: 4;
   }
-  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(6) {
+  :is(.design-options > a, .bp-nav li, .gn-nav li, .os-startmenu li):nth-child(6) {
     --menu-index: 5;
   }
   .os-startmenu li:nth-child(7) {

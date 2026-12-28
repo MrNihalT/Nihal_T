@@ -1,87 +1,40 @@
-# Supabase Setup
+# Portfolio admin setup
 
-This app reads portfolio projects and the active CV from Supabase. The public website uses the anon key for safe reads. The `/admin` page uses `SUPABASE_SERVICE_ROLE_KEY` only inside server actions for project updates and PDF uploads.
+## Upgrade the database
 
-## 1. Create Project
+For the existing database with `projects` and `cv_files`, back up the database and run **only `supabase/portfolio-v3.sql`** in the Supabase SQL Editor. This works with or without the earlier achievements upgrade. On a new empty project, run `supabase/setup.sql` first. Keep these SQL files backed up locally. Git ignores them deliberately.
 
-1. Open Supabase and create a new project.
-2. Go to `Project Settings` -> `API`.
-3. Copy:
-   - Project URL
-   - anon public key
-   - service_role key
+The upgrade adds the case study, slug, icon, category and contribution fields, the achievements table if missing, public content sections and private session tables. It adds the login limiter and résumé activation functions, sets read policies and restricts writes to the server. It expects the Supabase roles and Storage schema.
 
-Never expose the service role key in client-side code or a public repository.
+On first upgrade it adds missing portfolio entries, normalizes technology labels, and hides the old Tiqnia, Blog, Arts Management System, Elara Stays and FD Events project rows. The last two have separate freelance entries. The upgrade keeps existing CV records. Running v3 again leaves your edited and deleted project rows alone. The old admin cannot create projects with the new required slug, so deploy the updated app with this upgrade.
 
-## 2. Add Environment Variables
+## Configure the server
 
-Create `.env.local`:
+Set the four values below in the hosting environment and in an ignored `.env.local` for local use.
 
-```bash
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-ADMIN_PASSWORD=use-a-strong-password
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+ADMIN_PASSWORD=
 ```
 
-Restart `pnpm dev` after adding env vars.
+Use a unique generated password of at least 16 characters. Keep the service role key and password in server secrets. Run `node scripts/check-env.mjs` locally to check availability without printing values. Restart the local server after changes. Rebuild and redeploy the hosted app over HTTPS after updating environment variables.
 
-## 3. Create Tables, Policies, And Storage
+An unconfigured local preview uses bundled content and disables sign-in. With server keys configured, a missing v3 migration also prevents login.
 
-Keep SQL scripts in the local `supabase/` directory. Git ignores these files.
+## Edit content
 
-1. In Supabase, open `SQL Editor`.
-2. Paste and run your local `supabase/setup.sql`.
+Open `/admin` and sign in. The mobile **Manage** menu and desktop sidebar open the same sections. Saves update published content immediately. Use **View site** to check the public result.
 
-That script creates:
+- **Projects** controls order, visibility, stable URL, card text, icon, links and technology labels. Lower order numbers appear first. Under **Detailed case study**, expand a group to edit rows. Use the arrows to reorder them. Each team project already has the complete study. Turning off its detailed study and saving removes that data. Hide a project to keep a draft instead. The **Project snapshot** link credits the source of the metrics, which are manually edited.
+- **Hackathons & achievements** links an event to a project. Deleting the project leaves the event in place and clears the link.
+- **Profile** updates the biography, contact details, GitHub activity username, time zone, clock abbreviation and portrait. **Social links** controls the public buttons. Update both places when changing GitHub handles. Use HTTPS links or a local image path such as `/taj.jpg` for images. The favicon stays at `/taj.jpg`.
+- **Freelance**, **Skills**, **Education**, **Experience** and **Page headings** control the corresponding sections and page introductions. The design engine, button labels and layout code remain in the repository.
+- **Résumé** uploads and activates a PDF up to 8 MB, renames a version or switches the active file. Activate a replacement before deleting the current version. The `portfolio` bucket is public. Anyone with an old direct URL can view an inactive PDF until the file is deleted. Upload public résumés only.
 
-- `projects` table for portfolio cards.
-- `cv_files` table for uploaded resumes.
-- Public read policies for featured projects and active CV only.
-- Public `portfolio` storage bucket for PDF files.
+## Access and recovery
 
-## 4. Use The Admin Page
+Each session expires after eight hours. Sign out to revoke that browser session. Changing the server password and redeploying invalidates previously issued sessions. The single admin account has a shared allowance of eight attempts in ten minutes. A successful sign-in resets the count. If blocked, wait for the window to expire.
 
-1. Visit `/admin`.
-2. Enter `ADMIN_PASSWORD`.
-3. Add/edit projects.
-4. Upload a PDF CV.
-
-The latest uploaded CV is marked active and the homepage resume link updates automatically after revalidation.
-
-## CV Upload Troubleshooting
-
-If CV upload fails, `/admin` will show the exact error message. The most common fixes are:
-
-1. Confirm `.env.local` has the real `SUPABASE_SERVICE_ROLE_KEY`, not the anon key.
-2. Confirm the `portfolio` storage bucket exists and is public.
-3. Confirm the file is a PDF and smaller than 10 MB.
-
-Check the public `portfolio` bucket settings against your local `supabase/setup.sql`.
-
-## 5. Deployment Notes
-
-On Vercel or your host, add the same environment variables. Do not prefix the service role key with `NEXT_PUBLIC_`; that would expose it to the browser.
-
-Useful official docs:
-
-- [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
-- [Supabase Storage Buckets](https://supabase.com/docs/guides/storage/buckets)
-- [Supabase JavaScript Storage upload](https://supabase.com/docs/reference/javascript/storage-from-upload)
-
-## Upgrade for the six portfolio designs
-
-For an existing installation with `projects` and `cv_files`, run **only**
-the local `supabase/portfolio-v2.sql` in the Supabase SQL Editor.
-For a new installation, run it after `setup.sql`. The upgrade adds the optional
-`projects.contribution` field and the `achievements` table. It inserts missing
-OpsPilot, RegretMap, Layover 2026 and Gateways 2026 rows by title. Rerunning
-preserves existing edits and visibility. It does not modify CV records or storage.
-
-Use /admin to edit contributions, link achievements to projects, set display order,
-add a public HTTPS certificate URL or hide an entry. Only publish your own certificates.
-The public project list respects is_featured. Hiding a project also removes its
-link from the related achievement. Hide that achievement separately if needed.
-
-Without Supabase, the preview uses lib/fallbackData.js. With the old schema,
-the two team projects supplement the existing list until the upgrade runs.
+For an unavailable sign-in, verify the migration and server variables. For a failed upload check the PDF, hosting request limit and the public `portfolio` bucket. The server determines the storage path and writes files under `cv/`. Avoid adding anonymous write policies or exposing the service key in browser code.

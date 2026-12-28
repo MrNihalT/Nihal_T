@@ -1,16 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const formatter = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
-export default function KeralaClock() {
+export default function KeralaClock({ location, timeZone, zoneLabel }) {
   const [time, setTime] = useState("");
   useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
     let timeout;
     function tick() {
       clearTimeout(timeout);
@@ -23,11 +22,13 @@ export default function KeralaClock() {
       clearTimeout(timeout);
       document.removeEventListener("visibilitychange", tick);
     };
-  }, []);
+  }, [timeZone]);
   return (
-    <time className="nt-clock" dateTime={time || undefined} title="Kerala, India · UTC+05:30">
-      <span>Kerala, India</span>
-      <span>{time || "--:--"} IST</span>
+    <time className="nt-clock" dateTime={time || undefined} title={location + " · " + timeZone}>
+      <span>{location}</span>
+      <span>
+        {time || "--:--"} {zoneLabel}
+      </span>
     </time>
   );
 }

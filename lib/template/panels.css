@@ -226,17 +226,6 @@ html[data-design="os"][data-page="home"] .nt-clock {
   font-weight: 800;
   color: var(--bp-ink);
 }
-.br .nt-github,
-.br .nt-client {
-  border: var(--br-border);
-  box-shadow: var(--br-shadow);
-}
-.br .nt-extras h2 {
-  text-transform: uppercase;
-}
-.ed-wrap + .nt-extras {
-  font-size: 1.15rem;
-}
 .os-window :is(.nt-github, .nt-freelance) h2,
 .tm-screen .nt-extras h2 {
   font-size: 1.1em;
@@ -397,15 +386,6 @@ html[data-design="os"][data-page="home"] .nt-clock {
   border-radius: 0;
   border-style: dashed;
 }
-[data-design="brutalist"] .nt-project-toggle {
-  border: 3px solid;
-  border-radius: 0;
-  box-shadow: 3px 3px currentColor;
-}
-[data-design="editorial"] .nt-project-toggle {
-  border-inline: 0;
-  border-radius: 0;
-}
 [data-design="os"] .nt-project-toggle {
   width: calc(100% - 32px);
   margin-inline: auto;
@@ -434,7 +414,7 @@ html[data-design="os"][data-page="home"] .nt-clock {
 
 @media (max-width: 760px) {
   /* Each visible row already links to its case study. */
-  .nt-project-toggle:not([hidden]) + :is(.os-after, .br-more, .ed-section__end, .tm-link),
+  .nt-project-toggle:not([hidden]) + :is(.os-after, .gn-more, .tm-link),
   .nt-project-toggle:not([hidden]) + .bp-after a[href="/projects"] {
     display: none;
   }

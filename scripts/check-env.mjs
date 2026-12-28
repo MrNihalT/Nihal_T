@@ -10,7 +10,10 @@ if (fs.existsSync(envPath)) {
     if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
 
     const [key, ...valueParts] = trimmed.split("=");
-    const value = valueParts.join("=").trim().replace(/^["']|["']$/g, "");
+    const value = valueParts
+      .join("=")
+      .trim()
+      .replace(/^["']|["']$/g, "");
     process.env[key.trim()] ||= value;
   }
 }
@@ -24,5 +27,10 @@ const required = [
 
 for (const name of required) {
   const value = process.env[name]?.trim();
-  console.log(`${name}: ${value ? "set" : "missing"}`);
+  const status = !value
+    ? "missing"
+    : name === "ADMIN_PASSWORD" && value.length < 16
+      ? "too short (minimum 16 characters)"
+      : "set";
+  console.log(`${name}: ${status}`);
 }

@@ -1,291 +1,212 @@
 import "./admin.css";
-import { redirect } from "next/navigation";
-import { isAdminAuthenticated } from "../../lib/adminAuth";
-import { getAdminCvFiles, getLatestCv, getProjects, getAchievements } from "../../lib/portfolio";
-import { getSupabaseConfigStatus, hasAdminSupabaseConfig } from "../../lib/supabase";
-import {
-  saveAchievementAction,
-  activateCvAction,
-  createProjectAction,
-  deleteCvAction,
-  deleteProjectAction,
-  loginAction,
-  logoutAction,
-  updateProjectAction,
-  uploadCvAction,
-} from "./actions";
+import { authenticatedDb, configured } from "../../lib/adminAuth";
+import { siteDefaults } from "../../lib/siteDefaults";
+import { loginAction, logoutAction, uploadResume, changeResume } from "./actions";
+import Editor from "./Editor";
+import { sections, projectFields, achievementFields } from "../../lib/editor-schema.mjs";
 
-export const metadata = {
-  title: "Admin | Nihal T Portfolio",
-  robots: {
-    index: false,
-    follow: false,
-  },
+export const metadata = { title: "Portfolio admin", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+const tabs = {
+  profile: sections.profile.label,
+  projects: "Projects",
+  achievements: "Hackathons & achievements",
+  ...Object.fromEntries(Object.entries(sections).map(([key, section]) => [key, section.label])),
+  resume: "Résumé",
 };
-
-function AdminLogin({ searchParams }) {
-  const hasError = searchParams?.error === "invalid";
-  const missingPassword = !process.env.ADMIN_PASSWORD;
-
+const notices = {
+  denied: "Sign-in failed. Check your password.",
+  limited: "Too many attempts. Try again in 10 minutes.",
+  unavailable: "Sign-in is unavailable. Check the server configuration and database migration.",
+  expired: "Your session expired. Sign in again.",
+  logoutFailed: "Sign-out failed. Please try again.",
+  saved: "Changes saved.",
+  invalidPdf: "Enter a title and choose a PDF up to 8 MB.",
+  failed: "Unable to update the résumé.",
+  storage: "Record deleted. Check Supabase Storage for the remaining file.",
+};
+function Resume({ rows }) {
   return (
-    <main className="admin-shell admin-shell--center">
-      <section className="admin-panel admin-panel--narrow">
-        <p className="header__overline">portfolio admin</p>
-        <h1>Sign in</h1>
-        {missingPassword ? (
-          <p className="admin-alert">Set ADMIN_PASSWORD in your environment before using the admin page.</p>
-        ) : null}
-        {hasError ? <p className="admin-alert">Invalid admin password.</p> : null}
-        <form action={loginAction} className="admin-form">
-          <label>
-            Password
-            <input name="password" type="password" autoComplete="current-password" required />
-          </label>
-          <button className="btn-rounded animabutton btn-left" type="submit">Enter Admin</button>
-        </form>
-      </section>
-    </main>
-  );
-}
-
-function ProjectForm({ project, canWrite, upgraded }) {
-  const action = project?.id ? updateProjectAction : createProjectAction;
-  const techStack = Array.isArray(project?.tech_stack)
-    ? project.tech_stack.join(", ")
-    : project?.tech_stack || "";
-
-  return (
-    <form action={action} className="admin-form admin-project-form">
-      {project?.id ? <input type="hidden" name="id" value={project.id} /> : null}
-      <label>
-        Title
-        <input name="title" defaultValue={project?.title || ""} required />
-      </label>
-      <label>
-        Description
-        <textarea name="description" defaultValue={project?.description || ""} rows={project?.id ? 5 : 6} required />
-      </label>
-      {upgraded && <label>
-        My contribution
-        <textarea name="contribution" defaultValue={project?.contribution || ""} rows={3} />
-      </label>}
-      <label>
-        Tech stack
-        <input name="tech_stack" defaultValue={techStack} placeholder="React, Django, PostgreSQL" />
-      </label>
-      <div className="admin-grid-two">
+    <>
+      <form action={uploadResume} className="upload">
         <label>
-          Source URL
-          <input name="source_url" type="url" defaultValue={project?.source_url || ""} />
+          Résumé title
+          <input required name="title" maxLength={200} />
         </label>
         <label>
-          Demo URL
-          <input name="demo_url" type="url" defaultValue={project?.demo_url || ""} />
+          Public PDF · up to 8 MB
+          <input type="file" name="file" required accept="application/pdf" />
         </label>
-      </div>
-      <div className="admin-row">
-        <label>
-          Order
-          <input name="display_order" type="number" defaultValue={project?.display_order || 0} />
-        </label>
-        <label className="admin-checkbox">
-          <input name="is_featured" type="checkbox" defaultChecked={project?.is_featured ?? true} />
-          Show on site
-        </label>
-      </div>
-      <button className="btn-rounded animabutton btn-left" type="submit" disabled={!canWrite}>
-        {project?.id ? "Save Project" : "Add Project"}
-      </button>
-    </form>
-  );
-}
-
-function formatDate(value) {
-  if (!value) return "Local fallback";
-  return new Intl.DateTimeFormat("en", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(value));
-}
-
-export default async function AdminPage({ searchParams }) {
-  const params = await searchParams;
-  const authenticated = await isAdminAuthenticated();
-  if (!authenticated) return <AdminLogin searchParams={params} />;
-
-  if (!process.env.ADMIN_PASSWORD) redirect("/admin");
-
-  const [projects, cv, cvFiles, achievements] = await Promise.all([
-    getProjects({ includeHidden: true, noCache: true }),
-    getLatestCv({ noCache: true }),
-    getAdminCvFiles({ noCache: true }),
-    getAchievements({ includeHidden: true }),
-  ]);
-  const canWrite = hasAdminSupabaseConfig();
-  const configStatus = getSupabaseConfigStatus();
-  const missingConfig = [
-    !configStatus.hasUrl ? "NEXT_PUBLIC_SUPABASE_URL" : null,
-    !configStatus.hasAnonKey ? "NEXT_PUBLIC_SUPABASE_ANON_KEY" : null,
-    !configStatus.hasServiceRoleKey ? "SUPABASE_SERVICE_ROLE_KEY" : null,
-  ].filter(Boolean);
-
-  return (
-    <main className="admin-shell">
-      <section className="admin-header">
-        <div>
-          <p className="header__overline">portfolio admin</p>
-          <h1>Manage Content</h1>
-        </div>
-        <form action={logoutAction}>
-          <button className="btn-rounded" type="submit">Logout</button>
-        </form>
-      </section>
-
-      {missingConfig.length ? (
-        <p className="admin-alert">
-          Missing env values: {missingConfig.join(", ")}. Add them to .env.local, then stop and restart pnpm dev.
-        </p>
-      ) : null}
-
-      <section className="admin-panel">
-        <div className="heading">
-          <h3>CV</h3>
-          <h2>Upload Resume</h2>
-        </div>
-        {params?.cvUploaded ? (
-          <p className="admin-success">CV uploaded successfully. The homepage resume link is now updated.</p>
-        ) : null}
-        {params?.cvActivated ? (
-          <p className="admin-success">CV activated successfully.</p>
-        ) : null}
-        {params?.cvDeleted ? (
-          <p className="admin-success">CV deleted successfully.</p>
-        ) : null}
-        {params?.cvError ? (
-          <p className="admin-alert">CV upload failed: {params.cvError}</p>
-        ) : null}
-        <p>Current CV: <a className="link link--alt" href={cv.fileUrl} target="_blank" rel="noreferrer">{cv.title}</a></p>
-        <form action={uploadCvAction} className="admin-form">
+        <button className="primary">Upload and activate</button>
+      </form>
+      <p>
+        Activating a file changes the download link. Older files remain public to anyone with a direct link
+        until deleted.
+      </p>
+      {rows.map((row) => (
+        <form className="version" key={row.id} action={changeResume}>
+          <input type="hidden" name="id" value={row.id} />
           <label>
-            CV title
-            <input name="title" defaultValue="Nihal T Resume" required />
+            {row.is_active ? "Active" : "Previous"} · {new Date(row.created_at).toLocaleDateString("en-GB")}
+            <input name="title" maxLength={200} required defaultValue={row.title} />
           </label>
-          <label>
-            PDF file
-            <input name="cv" type="file" accept="application/pdf" required />
-          </label>
-          <button className="btn-rounded animabutton btn-left" type="submit" disabled={!canWrite}>Upload CV</button>
-        </form>
-      </section>
-
-      <section className="admin-panel">
-        <div className="heading">
-          <h3>CV</h3>
-          <h2>Previous Uploads</h2>
-        </div>
-        <div className="admin-cv-list">
-          {cvFiles.length ? (
-            cvFiles.map((item) => (
-              <article className="admin-cv-item" key={item.id}>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{formatDate(item.created_at)}</p>
-                  {item.is_active ? <span className="admin-pill">Active</span> : null}
-                </div>
-                <div className="admin-cv-actions">
-                  <a className="link link--alt" href={item.file_url} target="_blank" rel="noreferrer">View</a>
-                  {!item.is_active && item.id !== "fallback-cv" ? (
-                    <form action={activateCvAction}>
-                      <input type="hidden" name="id" value={item.id} />
-                      <button className="btn-rounded" type="submit" disabled={!canWrite}>Make Active</button>
-                    </form>
-                  ) : null}
-                  {item.id !== "fallback-cv" ? (
-                    <form action={deleteCvAction}>
-                      <input type="hidden" name="id" value={item.id} />
-                      <input type="hidden" name="file_path" value={item.file_path || ""} />
-                      <button className="admin-danger" type="submit" disabled={!canWrite}>Delete</button>
-                    </form>
-                  ) : null}
-                </div>
-              </article>
-            ))
-          ) : (
-            <p>No uploaded CVs found yet.</p>
+          <button name="mode" value="rename">
+            Rename
+          </button>
+          {!row.is_active && (
+            <>
+              <button name="mode" value="activate">
+                Activate
+              </button>
+              <details>
+                <summary>Delete</summary>
+                <button className="danger" name="mode" value="delete">
+                  Confirm deletion
+                </button>
+              </details>
+            </>
           )}
+        </form>
+      ))}
+    </>
+  );
+}
+export default async function Admin({ searchParams }) {
+  const [params, db] = await Promise.all([searchParams, authenticatedDb()]);
+  const tab = typeof params.tab === "string" && Object.hasOwn(tabs, params.tab) ? params.tab : "profile";
+  const notice =
+    typeof params.status === "string" && Object.hasOwn(notices, params.status) ? (
+      <p className="notice" role="status">
+        {notices[params.status]}
+      </p>
+    ) : null;
+  if (!db)
+    return (
+      <main className="console signin">
+        <form action={loginAction}>
+          <div className="brand">
+            <img src="/taj.jpg" alt="" width="44" height="44" />
+            nihalt.in
+          </div>
+          <h1>Portfolio admin</h1>
+          {notice || (!configured() && <p>Sign-in is unavailable until the server is configured.</p>)}
+          <label>
+            Admin password
+            <input
+              type="password"
+              autoComplete="current-password"
+              required
+              name="password"
+              maxLength={1024}
+            />
+          </label>
+          <button disabled={!configured()} className="primary">
+            Sign in →
+          </button>
+          <a href="/">← Back to portfolio</a>
+        </form>
+      </main>
+    );
+  const collection = tab === "projects" || tab === "achievements";
+  const columns =
+    tab === "projects" ? [...Object.keys(projectFields), "case_study"] : Object.keys(achievementFields);
+  const [result, links] = await Promise.all([
+    collection
+      ? db
+          .from(tab)
+          .select(["id", ...columns].join(","))
+          .order("display_order")
+          .order("title")
+      : tab === "resume"
+        ? db
+            .from("cv_files")
+            .select("id,title,is_active,created_at")
+            .order("created_at", { ascending: false })
+        : db.from("portfolio_content").select("content").eq("section", tab).maybeSingle(),
+    tab === "achievements" ? db.from("projects").select("id,title").order("title") : null,
+  ]);
+  const rows = result.data;
+  const editing = collection && typeof params.id === "string" && params.id;
+  const item = editing ? rows?.find((r) => r.id === params.id) : null;
+  const navigation = (
+    <nav aria-label="Content sections">
+      {Object.entries(tabs).map(([key, label]) => (
+        <a key={key} aria-current={tab === key ? "page" : undefined} href={"/admin?tab=" + key}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+  return (
+    <main className="console">
+      <header>
+        <div className="brand">
+          <img src="/taj.jpg" alt="" width="32" height="32" />
+          nihalt.in
         </div>
-      </section>
-
-      <section className="admin-panel" id="achievements">
-        <h2>Achievements</h2>
-        {params?.achievementError && <p className="admin-alert">{params.achievementError}</p>}
-        {params?.achievementSaved && <p className="admin-success">Achievement saved.</p>}
-        {achievements ? [...achievements, {}].map(item =>
-          <details key={item.id || "new"} className="admin-project-card">
-            <summary>{item.title || "Add achievement"} {item.is_visible === false && "(hidden)"}</summary>
-            <form action={saveAchievementAction} className="admin-form">
-              <input type="hidden" name="id" value={item.id || ""} />
-              <div className="admin-grid-two">
-                {Object.entries({title:"Title",event_dates:"Dates",venue:"Venue",result:"Team result"}).map(([key,label]) =>
-                  <label key={key}>{label}<input name={key} defaultValue={item[key]} required /></label>
-                )}
-              </div>
-              <label>Description<textarea name="description" defaultValue={item.description} required /></label>
-              <label>Related project
-                <select name="project_id" defaultValue={item.project_id || ""}>
-                  <option value="">None</option>
-                  {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-                </select>
-              </label>
-              <label>Certificate link (optional HTTPS URL)
-                <input type="url" name="certificate_url" pattern="https://.+" defaultValue={item.certificate_url || ""} />
-              </label>
-              <div className="admin-row">
-                <label>Order<input type="number" name="display_order" defaultValue={item.display_order || 0} /></label>
-                <label className="admin-checkbox"><input type="checkbox" name="is_visible" defaultChecked={item.is_visible ?? true} /> Show on site</label>
-              </div>
-              <button className="btn-rounded" disabled={!canWrite}>Save achievement</button>
-            </form>
-          </details>
-        ) : <p>Check Supabase configuration and apply supabase/portfolio-v2.sql to manage achievements and project contributions.</p>}
-      </section>
-
-      <section className="admin-panel">
-        <div className="heading">
-          <h3>Projects</h3>
-          <h2>Add Project</h2>
-        </div>
-        {params?.projectSaved ? (
-          <p className="admin-success">Project saved successfully.</p>
-        ) : null}
-        {params?.projectDeleted ? (
-          <p className="admin-success">Project deleted successfully.</p>
-        ) : null}
-        {params?.projectError ? (
-          <p className="admin-alert">Project action failed: {params.projectError}</p>
-        ) : null}
-        <ProjectForm upgraded={!!achievements} canWrite={canWrite} />
-      </section>
-
-      <section className="admin-panel">
-        <div className="heading">
-          <h3>Projects</h3>
-          <h2>Edit Existing</h2>
-        </div>
-        <div className="admin-project-list">
-          {projects.map((project) => (
-            <article className="admin-project-card" key={project.id || project.title}>
-              <ProjectForm upgraded={!!achievements} project={project} canWrite={canWrite} />
-              {project.id ? (
-                <form action={deleteProjectAction}>
-                  <input type="hidden" name="id" value={project.id} />
-                  <button className="admin-danger" type="submit" disabled={!canWrite}>Delete</button>
-                </form>
-              ) : null}
-            </article>
-          ))}
-        </div>
-      </section>
+        <a href="/" target="_blank" rel="noopener">
+          View site ↗
+        </a>
+        <form action={logoutAction}>
+          <button>Sign out</button>
+        </form>
+      </header>
+      <div className="workspace">
+        {navigation}
+        <details className="mobile-sections">
+          <summary>Manage · {tabs[tab]}</summary>
+          {navigation}
+        </details>
+        <section>
+          {editing && <a href={"/admin?tab=" + tab}>← All {tabs[tab].toLowerCase()}</a>}
+          <div className="title">
+            <h1>
+              {editing ? item?.title || "New " + (tab === "projects" ? "project" : "achievement") : tabs[tab]}
+            </h1>
+            {collection && !editing && (
+              <a className="primary" href={"/admin?tab=" + tab + "&id=new"}>
+                ＋ Add
+              </a>
+            )}
+            {tab === "projects" && item?.is_featured && (
+              <a target="_blank" rel="noopener" href={"/projects/" + item.slug}>
+                View ↗
+              </a>
+            )}
+          </div>
+          {notice}
+          {result.error || links?.error ? (
+            <p role="alert">
+              Could not load your content. Check the database connection and migration before editing.
+            </p>
+          ) : tab === "resume" ? (
+            <Resume rows={rows} />
+          ) : collection && !editing ? (
+            <div className="records">
+              {!rows.length && <p>No entries yet.</p>}
+              {rows.map((row) => (
+                <a key={row.id} href={"/admin?tab=" + tab + "&id=" + row.id}>
+                  <span>{row.display_order}</span>
+                  <div>
+                    <strong>{row.title}</strong>
+                    <small>{row.case_study ? "Detailed case study" : row.category || row.event_dates}</small>
+                  </div>
+                  <small>{(row.is_featured ?? row.is_visible) ? "Published" : "Hidden"}</small> →
+                </a>
+              ))}
+            </div>
+          ) : editing && !item && params.id !== "new" ? (
+            <p>Item unavailable.</p>
+          ) : (
+            <Editor
+              key={tab + (item?.id || "")}
+              kind={tab}
+              initial={collection ? item : rows?.content || siteDefaults[tab]}
+              projects={links?.data || []}
+            />
+          )}
+        </section>
+      </div>
     </main>
   );
 }

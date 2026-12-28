@@ -31,7 +31,7 @@ export default async function Home({ searchParams }) {
     })),
   };
   return (
-    <DesignShell content={content}>
+    <DesignShell content={{ ...content, projects: content.projects.map(({ study, ...card }) => card) }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}

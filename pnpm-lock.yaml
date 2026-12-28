@@ -11,9 +11,6 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^6.0.1
         version: 6.0.1
-      '@fontsource-variable/bodoni-moda':
-        specifier: ^6.0.0
-        version: 6.0.0
       '@fontsource-variable/chivo-mono':
         specifier: ^6.0.1
         version: 6.0.1
@@ -23,18 +20,12 @@ importers:
       '@fontsource-variable/hanken-grotesk':
         specifier: ^6.0.1
         version: 6.0.1
-      '@fontsource-variable/newsreader':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource-variable/sora':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource/ibm-plex-mono':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource/ibm-plex-sans':
-        specifier: ^6.0.1
-        version: 6.0.1
+      '@fontsource-variable/manrope':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/syne':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@supabase/supabase-js':
         specifier: ^2.110.8
         version: 2.110.8
@@ -62,9 +53,6 @@ packages:
   '@fontsource-variable/archivo@6.0.1':
     resolution: {integrity: sha512-e28Wt+ngitAEXLJ71rhouPdTuZx9NPD7rN8jOwEk4Y5ptb7dkXnnK6jsU3tGoN8HcGiFSBiSwPtW4UL7CQHyXw==}
 
-  '@fontsource-variable/bodoni-moda@6.0.0':
-    resolution: {integrity: sha512-GZzd3eTezwHWBPZ5xxlEkTIi/hZF3cyViyf0L3xvhLcBWg6PzLu30gtuUPUMMOIR2hxuMIB0BMUBcNyn5ZeMMw==}
-
   '@fontsource-variable/chivo-mono@6.0.1':
     resolution: {integrity: sha512-2imG2tiu7TZSMMFaHOyKA6VI02/g2v6eTV0qR/W3dNyuQH5pWwDLsYzXHNmY5ojhGTwB6UpIx7IpTXbmXIpdew==}
 
@@ -74,17 +62,11 @@ packages:
   '@fontsource-variable/hanken-grotesk@6.0.1':
     resolution: {integrity: sha512-UEqBEkKoF7NM4wkTRtBJYsZAXkqSqa38mwwrQ0dY69eccSXn4m52SxEp7fPezRdn1u93+sv7DgLQHWBJQClyEg==}
 
-  '@fontsource-variable/newsreader@6.0.1':
-    resolution: {integrity: sha512-CZwXjo1JrctZ0qmO3KMOqolIWubY6ri8Y4YSp/HFoPPLiZYFObYEe8QOVNtTlTndvYY0dRpPmXP+aaw/nvTs4Q==}
+  '@fontsource-variable/manrope@6.0.0':
+    resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
 
-  '@fontsource-variable/sora@6.0.1':
-    resolution: {integrity: sha512-2lR01TEB80A3p6GrdMnoKtjLsKVXVmaZgHQOK6ARSz0o7HJ+IWPdOIwbgRO+X+LP1508+PIUVCoa4oqBqkYOpw==}
-
-  '@fontsource/ibm-plex-mono@6.0.1':
-    resolution: {integrity: sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w==}
-
-  '@fontsource/ibm-plex-sans@6.0.1':
-    resolution: {integrity: sha512-wTPzf1m8ZlElMjLSAC3MC7pG/uc08PmPVh7GOzvPD7JnzCbquYXCs+UBBN5eFHd603awNg5doO+W9ketYUh6pQ==}
+  '@fontsource-variable/syne@6.0.0':
+    resolution: {integrity: sha512-W3dfskHWD+DWM8sNOgtzvLQTGbtO0ItKK4aVgUy6vXhQ5rfrSW5Ch1olXaJw35pbOjXjMOh3w1TmHBYtFDbLdQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -432,21 +414,15 @@ snapshots:
 
   '@fontsource-variable/archivo@6.0.1': {}
 
-  '@fontsource-variable/bodoni-moda@6.0.0': {}
-
   '@fontsource-variable/chivo-mono@6.0.1': {}
 
   '@fontsource-variable/fira-code@6.0.0': {}
 
   '@fontsource-variable/hanken-grotesk@6.0.1': {}
 
-  '@fontsource-variable/newsreader@6.0.1': {}
+  '@fontsource-variable/manrope@6.0.0': {}
 
-  '@fontsource-variable/sora@6.0.1': {}
-
-  '@fontsource/ibm-plex-mono@6.0.1': {}
-
-  '@fontsource/ibm-plex-sans@6.0.1': {}
+  '@fontsource-variable/syne@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true
