@@ -362,8 +362,7 @@ html[data-design="os"][data-page="home"] .nt-clock {
 }
 
 [data-collapsed],
-.nt-project-toggle[hidden],
-.bp-diagram [hidden] {
+.nt-project-toggle[hidden] {
   display: none !important;
 }
 .nt-project-toggle {

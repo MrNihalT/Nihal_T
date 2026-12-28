@@ -56,3 +56,87 @@
   background: var(--dock-accent);
   color: var(--dock-accent-fg);
 }
+
+/* The picker also appears on case studies. Keep its motion independent of the active theme. */
+@media (prefers-reduced-motion: no-preference) {
+  .design-dock__label::after {
+    transition:
+      transform 240ms ease,
+      margin 240ms ease;
+  }
+  .design-options {
+    transform-origin: bottom center;
+    transition:
+      opacity 150ms,
+      transform 160ms ease-in;
+  }
+  .choose-design:not([open]) .design-options {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    pointer-events: none;
+  }
+  .choose-design::details-content {
+    transition: content-visibility 170ms allow-discrete;
+  }
+  .choose-design[open] .design-options {
+    animation: menu-rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .design-options a {
+    transition:
+      background-color 160ms,
+      color 160ms,
+      padding-inline-start 160ms;
+  }
+  .design-options a:is(:hover, :focus-visible) {
+    padding-inline-start: 20px;
+  }
+  :is(.bp-menu-btn, .br-menu-btn, .os-start) {
+    transition:
+      color 180ms,
+      background-color 180ms;
+  }
+  :is(.bp-nav, .br-nav, .os-startmenu).is-open {
+    animation: menu-drop 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .choose-design[open] .design-options > a,
+  :is(.bp-nav, .br-nav, .os-startmenu).is-open li {
+    animation: menu-item 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--menu-index, 0) * 32ms);
+  }
+  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(2) {
+    --menu-index: 1;
+  }
+  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(3) {
+    --menu-index: 2;
+  }
+  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(4) {
+    --menu-index: 3;
+  }
+  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(5) {
+    --menu-index: 4;
+  }
+  :is(.design-options > a, .bp-nav li, .br-nav li, .os-startmenu li):nth-child(6) {
+    --menu-index: 5;
+  }
+  .os-startmenu li:nth-child(7) {
+    --menu-index: 6;
+  }
+  @keyframes menu-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+  }
+  @keyframes menu-drop {
+    from {
+      opacity: 0;
+      translate: 0 -10px;
+    }
+  }
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      translate: -10px 0;
+    }
+  }
+}

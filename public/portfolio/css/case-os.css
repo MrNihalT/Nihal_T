@@ -20,7 +20,7 @@
   --cs-display: var(--cs-text);
   --cs-header-ink: white;
   --cs-header-bg:
-    linear-gradient(90deg, #170c58a3, #17124430), url("../assets/pacific.svg") center 54% / cover;
+    linear-gradient(90deg, #062658c9, #16304433), url("../assets/green-hill.jpg") center 54% / cover;
   --dock-radius: 15px;
 }
 .navbar {

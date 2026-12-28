@@ -23,13 +23,13 @@ Reloading the homepage picks a different design unless the URL selects one.
 
 - `/?design=blueprint&variation=19#projects` opens the horizontal cyanotype schematic.
   Select a project to highlight the technologies it shares with other projects.
-  On small screens the schematic uses two columns, followed by the project schedule. At widths up to 760px, lists start with three projects and can expand in place.
+  On small screens the schematic shows all projects in two columns, followed by the project schedule. At widths up to 760px, lists start with three projects and can expand in place.
 - `/?design=blueprint&variation=1` opens the vertical schematic on desktop.
 - `/?design=terminal` opens a macOS-style window with a simulated zsh prompt.
   Try `help`, `ls projects` or `open regretmap`. Use ⌘K or Ctrl+L to clear the session.
   Desktop OS, Terminal and Project Index keep a fixed palette. The other three designs vary with the seed.
 - `/?design=index` opens the mobile-first Project Index with hackathon and open-source filters.
-- `/?design=os` opens a Mac-inspired desktop with a menu bar and app dock.
+- `/?design=os` starts with all windows closed. Select a folder or file to open it, or use the app dock on larger screens.
 
 Share project pages at `/projects/opspilot` or `/projects/regretmap`.
 Project URLs are derived from titles. The earlier `/?project=opspilot` links
@@ -39,7 +39,7 @@ visitor’s email app, and the visitor sends it from there.
 ## Activity and project data
 
 - The clock always shows `Asia/Kolkata`. The server checks the public [GitHub calendar](https://github.com/MrNihalT) hourly through `/api/github`. A dated snapshot covers upstream outages and calendar markup changes. Run `node --test scripts/github-calendar.test.mjs` to check the parser.
-- [Public content](lib/content.js) filters out Blog and Arts Management System without deleting Supabase rows. Elara Stays and FD Events appear under Freelance showcase. Update their links and preview images in [fallbackData.js](lib/fallbackData.js).
+- [Public content](lib/content.js) filters out Tiqnia, Blog and Arts Management System without deleting Supabase rows. Elara Stays and FD Events appear under Freelance showcase. Update their links and preview images in [fallbackData.js](lib/fallbackData.js).
 - Supabase visibility and ordering still control the main project list. Local project records supplement older tech labels and missing contribution descriptions.
 
 ## Content sources
@@ -49,3 +49,11 @@ visitor’s email app, and the visitor sends it from there.
 - [OpsPilot contributions](https://github.com/shamil-tp/OopsPilot/commits?author=MrNihalT)
 - [RegretMap contributions](https://github.com/shamil-tp/RegretMap/commits?author=MrNihalT)
 - Experience and project information follow [Nihal’s active résumé](https://www.nihalt.in/api/resume/download). The public education section lists the current MCA course at Devagiri.
+
+## Desktop wallpaper
+
+The [green hill wallpaper](public/portfolio/assets/green-hill.jpg) is an original Windows XP–inspired image made with the built-in image generator and exported as a JPEG.
+
+**Generation prompt**
+
+> Create a widescreen, photorealistic Windows XP–inspired wallpaper with a single rolling green hill, vivid blue sky and scattered white clouds. Keep the left edge clear for icons. No text, buildings, trees or interface.

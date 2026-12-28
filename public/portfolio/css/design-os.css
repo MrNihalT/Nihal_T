@@ -8,7 +8,7 @@
   --dock-btn-fg: #171829;
 }
 body {
-  background: #342185;
+  background: #1552a1;
 }
 .os {
   --blue: #0060c7;
@@ -29,7 +29,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #342185 url("../assets/pacific.svg") 50% 50% / cover;
+  background: #1552a1 url("../assets/green-hill.jpg") 50% 50% / cover;
 }
 .os a {
   text-decoration: none;
@@ -65,7 +65,7 @@ body {
   z-index: 5;
   top: 0;
   padding: 0 18px;
-  background: #23112673;
+  background: #071d4599;
   color: white;
   backdrop-filter: blur(35px) saturate(1.6);
   font-size: 14px;
@@ -155,42 +155,65 @@ body {
 }
 .os.is-desktop {
   height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
 }
 .is-desktop .os-desktop {
   height: calc(100% - 120px);
 }
-.os-icons {
-  display: none;
+.os-icons:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 14px 4px;
+  padding: 22px 10px calc(80px + env(safe-area-inset-bottom));
+  max-width: 520px;
 }
 .is-desktop .os-icons {
-  display: grid;
   position: absolute;
   top: 18px;
-  right: 8px;
-  gap: 14px;
-  width: 102px;
+  left: 12px;
+  grid-template-columns: repeat(2, 96px);
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  padding: 0;
+  gap: clamp(6px, 1.9vh, 20px) 6px;
 }
 .os-icon {
   display: grid;
+  align-content: start;
   justify-items: center;
   color: white;
-  padding: 6px 0 4px;
-  font-size: 13px;
-  font-weight: 600;
+  text-align: center;
+  padding: 8px 1px 6px;
+  font:
+    600 13px/1.25 system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
   text-shadow:
-    0 1px 3px #000a,
-    0 0 8px #050030aa;
-  gap: 2px;
-  border-radius: 8px;
+    0 1px 2px #091527,
+    0 1px 4px #001433e0,
+    0 0 9px #0006;
+  gap: 7px;
+  border-radius: 5px;
+  border: 1px solid transparent;
 }
-.os-icon:hover {
-  background: #1113;
+.os-icon:is(:hover, :focus-visible) {
+  border-color: #ffffff75;
+  background: #1048854f;
+  outline-color: white;
+}
+.os-icon:active {
+  background: #10488598;
 }
 .os-icon .os-pix {
-  width: 58px;
-  height: 58px;
-  filter: drop-shadow(0 3px 4px #0003);
+  width: 50px;
+  height: 50px;
+  filter: drop-shadow(0 3px 3px #0004);
+}
+.os-icon :is(.os-pix--directory, .os-pix--pdf) {
+  scale: 1.12;
+}
+.os-icon span {
+  padding: 1px 2px;
 }
 .is-desktop .os-windows {
   height: 100%;
@@ -206,7 +229,7 @@ body {
   box-shadow:
     0 0 0 1px #0002,
     0 12px 36px #08062740;
-  overflow: hidden;
+  overflow: clip;
   pointer-events: auto;
   scroll-margin-top: 58px;
 }
@@ -552,8 +575,22 @@ body {
     scale: 1.17;
     translate: 0 -4px;
   }
-  .os-startmenu.is-open,
-  .os.is-desktop .os-window:not(.is-closed) {
+  .os-icon {
+    transition:
+      background-color 0.16s,
+      border-color 0.16s;
+  }
+  .os-icon .os-pix {
+    transition: translate 0.18s;
+  }
+  .os-icon:hover .os-pix {
+    translate: 0 -3px;
+  }
+  .os-icon:active .os-pix {
+    translate: 0 1px;
+  }
+  .os-icons:not([hidden]),
+  .os-window:not(.is-closed, .is-minimized) {
     animation: os-pop 0.34s cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   @keyframes os-pop {
@@ -569,7 +606,11 @@ body {
     height: 44px;
     font-size: 13px;
     padding: 0 12px;
-    background: #170f35a6;
+    background: #071d45a6;
+  }
+  .os-startmenu {
+    max-height: calc(100dvh - 114px);
+    overflow: auto;
   }
   .os-start {
     min-height: 44px;
@@ -578,6 +619,17 @@ body {
   .os .os-ctl--grip,
   .os .os-ctl--max {
     display: none;
+  }
+  .os-icons:not([hidden]) + .os-windows {
+    display: none;
+  }
+  .os-titlebar {
+    position: sticky;
+    top: 44px;
+    z-index: 2;
+  }
+  .os .nt-freelance {
+    scroll-margin-top: 104px;
   }
   .os-windows {
     display: grid;
@@ -664,6 +716,13 @@ body {
   }
 }
 @media (max-width: 760px) {
+  .os-icons:not([hidden]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 420px;
+    margin: auto;
+    padding-top: clamp(16px, 5vh, 48px);
+    gap: clamp(6px, 2.8vh, 26px) 0;
+  }
   .os-tray {
     display: none;
   }
