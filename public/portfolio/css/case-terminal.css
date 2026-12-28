@@ -1,20 +1,6 @@
-/*
- * Case study — Terminal.
- * The case study as a `less` of a markdown file: one monospace, hierarchy by
- * colour, a tmux-style status line for navigation, headings marked like
- * markdown, chips in brackets.
- */
-:root {
-    --tm-bg: #15171c;
-    --tm-bg-2: #1b1e25;
-    --tm-line: #2a2e37;
-    --tm-fg: #d4d7dd;
-    --tm-bright: #ffffff;
-    --tm-dim: #8d939e;
-    --tm-user: #72d3b8;
-    --tm-path: #e6c07b;
-    --tm-link: #8fb7ff;
+@import "./mac-terminal.css";
 
+:root {
     --cs-bg: var(--tm-bg);
     --cs-surface: var(--tm-bg);
     --cs-surface-2: var(--tm-bg-2);
@@ -25,9 +11,9 @@
     --cs-accent: var(--tm-path);
     --cs-accent-ink: var(--tm-bg);
 
-    --cs-display: 'Fira Code Variable', ui-monospace, Consolas, monospace;
-    --cs-text: 'Fira Code Variable', ui-monospace, Consolas, monospace;
-    --cs-mono: 'Fira Code Variable', ui-monospace, Consolas, monospace;
+    --cs-display: var(--tm-font);
+    --cs-text: var(--tm-font);
+    --cs-mono: var(--tm-font);
 
     --cs-max: 1100px;
     --cs-panel-border: 1px solid var(--tm-line);
@@ -48,22 +34,10 @@
     --cs-h2-weight: 600;
     --cs-h2-track: 0;
     --cs-h3-weight: 600;
-    --cs-nav-bg: var(--tm-path);
+    --cs-nav-bg: #38383a;
     --cs-nav-h: 36px;
     --cs-dot-radius: 0;
     --cs-lang: var(--tm-user);
-    --focus: var(--tm-path);
-    --focus-width: 2px;
-
-    --dock-bg: var(--tm-bg-2);
-    --dock-fg: var(--tm-fg);
-    --dock-accent: var(--tm-path);
-    --dock-accent-fg: var(--tm-bg);
-    --dock-border: 1px solid var(--tm-line);
-    --dock-radius: 4px;
-    --dock-btn-radius: 3px;
-    --dock-font: var(--cs-mono);
-    --dock-shadow: none;
 }
 
 html { color-scheme: dark; scrollbar-color: var(--tm-line) var(--tm-bg); }
@@ -73,17 +47,17 @@ body { font-size: clamp(0.8125rem, 0.78rem + 0.2vw, 0.9375rem); line-height: 1.6
 ::selection { background: var(--tm-path); color: var(--tm-bg); }
 
 /* Status line. */
-.navbar { border: 0; color: var(--tm-bg); }
+.navbar { border-bottom: 1px solid #141414; color: var(--tm-fg); font-family:var(--tm-ui); }
 .back-link,
 .nav-links a,
 .logo { font-weight: 600; font-size: 0.8125rem; min-height: var(--cs-nav-h); }
 .back-link,
-.logo { padding: 0 0.75rem; margin-left: calc(-1 * var(--cs-pad)); background: var(--tm-bg); color: var(--tm-path); }
+.logo { padding: 0 0.75rem; margin-left: calc(-1 * var(--cs-pad)); background: transparent; color: var(--tm-fg); }
 .logo .highlight { color: var(--tm-fg); }
 
 /* The breadcrumb reads as the working directory. */
 .breadcrumb { color: var(--tm-dim); }
-.breadcrumb ol::before { content: '$ cd ~/'; color: var(--tm-user); margin-right: 0.5ch; }
+.breadcrumb ol::before { content: '% cd ~/'; color: var(--tm-user); margin-right: 0.5ch; }
 .breadcrumb li + li::before { content: '/'; margin: 0; }
 .breadcrumb a { color: var(--tm-fg); }
 

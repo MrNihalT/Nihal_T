@@ -28,8 +28,10 @@ Restart `pnpm dev` after adding env vars.
 
 ## 3. Create Tables, Policies, And Storage
 
+Keep SQL scripts in the local `supabase/` directory. Git ignores these files.
+
 1. In Supabase, open `SQL Editor`.
-2. Paste and run [supabase/setup.sql](./supabase/setup.sql).
+2. Paste and run your local `supabase/setup.sql`.
 
 That script creates:
 
@@ -55,16 +57,7 @@ If CV upload fails, `/admin` will show the exact error message. The most common 
 2. Confirm the `portfolio` storage bucket exists and is public.
 3. Confirm the file is a PDF and smaller than 10 MB.
 
-You can rerun this SQL in Supabase SQL Editor to repair the bucket:
-
-```sql
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('portfolio', 'portfolio', true, 10485760, array['application/pdf'])
-on conflict (id) do update
-set public = true,
-    file_size_limit = 10485760,
-    allowed_mime_types = array['application/pdf'];
-```
+Check the public `portfolio` bucket settings against your local `supabase/setup.sql`.
 
 ## 5. Deployment Notes
 
@@ -79,7 +72,7 @@ Useful official docs:
 ## Upgrade for the six portfolio designs
 
 For an existing installation with `projects` and `cv_files`, run **only**
-[portfolio-v2.sql](./supabase/portfolio-v2.sql) in the Supabase SQL Editor.
+the local `supabase/portfolio-v2.sql` in the Supabase SQL Editor.
 For a new installation, run it after `setup.sql`. The upgrade adds the optional
 `projects.contribution` field and the `achievements` table. It inserts missing
 OpsPilot, RegretMap, Layover 2026 and Gateways 2026 rows by title. Rerunning

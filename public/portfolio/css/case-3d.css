@@ -1,19 +1,13 @@
-/*
- * Case study — Depth.
- * Dusk, matching the homepage maquette: one warm light above the title. The page reads as
- * layers: a receding floor behind the header, slabs that come forward out of
- * depth as they scroll into view (scroll-driven, where supported), and
- * panels that lift toward the reader under the pointer.
- */
+/* Depth — graphite, cool white and blue. */
 :root {
-    --dp-bg: #0e141a;
-    --dp-surface: #18222c;
-    --dp-surface-2: #1f2b36;
-    --dp-text: #ede6da;
-    --dp-muted: #aaa398;
-    --dp-line: rgb(237 230 218 / 0.16);
-    --dp-lime: #f0a35e;
-    --dp-violet: #9fb7cc;
+    --dp-bg: #101113;
+    --dp-surface: #1c1e22;
+    --dp-surface-2: #24272c;
+    --dp-text: #f5f6f8;
+    --dp-muted: #b6bac2;
+    --dp-line: rgb(229 233 241 / 0.16);
+    --dp-accent: #a9caff;
+    --dp-sky: #bec8d6;
 
     --cs-bg: var(--dp-bg);
     --cs-surface: var(--dp-surface);
@@ -21,22 +15,22 @@
     --cs-ink: var(--dp-text);
     --cs-muted: var(--dp-muted);
     --cs-line: var(--dp-line);
-    --cs-rule: rgb(237 230 218 / 0.35);
-    --cs-accent: var(--dp-lime);
-    --cs-accent-ink: #1a1007;
+    --cs-rule: rgb(229 233 241 / 0.35);
+    --cs-accent: var(--dp-accent);
+    --cs-accent-ink: #101113;
 
     --cs-display: 'Sora Variable', 'Segoe UI', system-ui, sans-serif;
     --cs-text: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
 
-    --cs-radius: 14px;
+    --cs-radius: 6px;
     --cs-panel-border: 1px solid var(--dp-line);
-    --cs-panel-bg: linear-gradient(180deg, var(--dp-surface-2), var(--dp-surface));
-    --cs-panel-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 40px -28px rgb(0 0 0 / 0.9);
+    --cs-panel-bg: var(--dp-surface);
+    --cs-panel-shadow: none;
     --cs-chip-bg: rgb(159 183 204 / 0.14);
     --cs-chip-ink: #d9e3ec;
     --cs-chip-radius: 6px;
     --cs-btn-border: 1px solid var(--dp-line);
-    --cs-btn-radius: 999px;
+    --cs-btn-radius: 5px;
     --cs-btn-bg: var(--dp-surface);
     --cs-code-bg: #04050c;
     --cs-code-ink: #d9def2;
@@ -47,22 +41,24 @@
     --cs-title-track: -0.045em;
     --cs-h2-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.6rem);
     --cs-h2-track: -0.03em;
-    --cs-nav-bg: rgb(14 20 26 / 0.82);
+    --cs-nav-bg: rgb(16 17 19 / 0.82);
     --cs-nav-h: 64px;
     --cs-bar-radius: 999px;
     --cs-avatar-radius: 50%;
-    --cs-lang: var(--dp-violet);
+    --cs-lang: var(--dp-sky);
 
-    --dock-bg: rgb(24 34 44 / 0.92);
+    --dock-radius: 6px;
+    --dock-btn-radius: 4px;
+    --dock-bg: rgb(28 30 34 / 0.92);
     --dock-fg: var(--dp-text);
-    --dock-accent: var(--dp-lime);
-    --dock-accent-fg: #1a1007;
+    --dock-accent: var(--dp-accent);
+    --dock-accent-fg: #101113;
     --dock-border: 1px solid var(--dp-line);
     --dock-font: var(--cs-display);
     --dock-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
 }
 
-html { color-scheme: dark; scrollbar-color: var(--dp-violet) var(--dp-bg); }
+html { color-scheme: dark; scrollbar-color: var(--dp-sky) var(--dp-bg); }
 
 body { font-size: 1.0625rem; }
 
@@ -82,7 +78,7 @@ body { font-size: 1.0625rem; }
 .nav-links a,
 .logo { font-family: var(--cs-display); font-weight: 500; }
 
-.back-link .bi { color: var(--dp-lime); }
+.back-link .bi { color: var(--dp-accent); }
 
 /* Header: the title stands above a receding floor, lit from above. */
 .project-header,
@@ -126,9 +122,9 @@ body { font-size: 1.0625rem; }
 }
 
 .header-icon {
-    background: rgb(240 163 94 / 0.1);
-    color: var(--dp-lime);
-    border-color: rgb(240 163 94 / 0.35);
+    background: rgb(169 202 255 / 0.1);
+    color: var(--dp-accent);
+    border-color: rgb(169 202 255 / 0.35);
     border-radius: 16px;
     transform: perspective(600px) rotateY(-18deg);
     box-shadow: -14px 18px 30px -12px rgb(0 0 0 / 0.8);
@@ -138,9 +134,9 @@ body { font-size: 1.0625rem; }
 .page-title { text-shadow: 0 24px 60px rgb(0 0 0 / 0.8); }
 
 .project-subtitle,
-.page-subtitle { color: var(--dp-lime); font-family: var(--cs-display); font-weight: 500; }
+.page-subtitle { color: var(--dp-accent); font-family: var(--cs-display); font-weight: 500; }
 
-.version-badge { background: var(--dp-violet); color: #fff; }
+.version-badge { background: var(--dp-sky); color: #fff; }
 
 .section-divider { border-top-color: transparent; }
 
@@ -150,7 +146,7 @@ body { font-size: 1.0625rem; }
 .info-table td:first-child { color: var(--dp-muted); }
 .info-table a,
 .prose a,
-.feature-list a { text-decoration-color: rgb(240 163 94 / 0.5); }
+.feature-list a { text-decoration-color: rgb(169 202 255 / 0.5); }
 
 .code-block {
     border: 1px solid var(--dp-line);
@@ -195,52 +191,52 @@ body { font-size: 1.0625rem; }
     .rf-box:hover,
     .project-card:hover {
         transform: perspective(900px) translate3d(0, -4px, 24px);
-        border-color: rgb(240 163 94 / 0.4);
+        border-color: rgb(169 202 255 / 0.4);
     }
 }
 
 .step-num,
 .pipeline-dot {
-    background: rgb(240 163 94 / 0.12);
-    color: var(--dp-lime);
-    border: 1px solid rgb(240 163 94 / 0.4);
+    background: rgb(169 202 255 / 0.12);
+    color: var(--dp-accent);
+    border: 1px solid rgb(169 202 255 / 0.4);
     border-radius: 50%;
     font-family: var(--cs-display);
 }
 
 .v-dot {
-    background: var(--dp-lime);
-    box-shadow: 0 0 0 5px rgb(240 163 94 / 0.15);
+    background: var(--dp-accent);
+    box-shadow: 0 0 0 5px rgb(169 202 255 / 0.15);
 }
 
 .feature-list li::before {
-    background: var(--dp-violet);
+    background: var(--dp-sky);
     box-shadow: 0 0 0 4px rgb(159 183 204 / 0.18);
 }
 
 .arch-diagram { perspective: 1200px; }
 .arch-layer { transform: rotateX(6deg); transform-origin: 50% 0; }
-.arch-layer-title { color: var(--dp-lime); }
-.arch-arrow { color: var(--dp-violet); }
+.arch-layer-title { color: var(--dp-accent); }
+.arch-arrow { color: var(--dp-sky); }
 
 .role-badge,
-.v-badge.warning { background: var(--dp-violet); color: #fff; }
-.v-badge.current { background: var(--dp-lime); color: #1a1007; }
+.v-badge.warning { background: var(--dp-sky); color: #fff; }
+.v-badge.current { background: var(--dp-accent); color: #101113; }
 
-.collab-avatar { background: var(--dp-violet); color: #fff; }
+.collab-avatar { background: var(--dp-sky); color: #fff; }
 
 .link-btn { font-family: var(--cs-display); font-weight: 500; }
-.link-btn.primary { color: #1a1007; }
+.link-btn.primary { color: #101113; }
 
 @media (hover: hover) and (pointer: fine) {
-    .link-btn:not(.primary):hover { border-color: var(--dp-violet); background: var(--dp-surface-2); }
+    .link-btn:not(.primary):hover { border-color: var(--dp-sky); background: var(--dp-surface-2); }
 }
 
 .widget-title { border-bottom-color: var(--dp-line); font-family: var(--cs-display); }
 .m-val { color: var(--dp-text); font-size: 2rem; }
-.cm-val { color: var(--dp-lime); }
+.cm-val { color: var(--dp-accent); }
 
-.score-bar { background: linear-gradient(90deg, var(--dp-violet), var(--dp-lime)); }
+.score-bar { background: linear-gradient(90deg, var(--dp-sky), var(--dp-accent)); }
 
 .owasp-banner,
 .hobby-banner,
@@ -249,8 +245,8 @@ body { font-size: 1.0625rem; }
 .team-highlight,
 .stat-highlight,
 .mastery-banner {
-    border: 1px solid rgb(240 163 94 / 0.25);
-    box-shadow: 0 30px 60px -36px rgb(240 163 94 / 0.25);
+    border: 1px solid rgb(169 202 255 / 0.25);
+    box-shadow: 0 30px 60px -36px rgb(169 202 255 / 0.25);
 }
 
 .zero-big,
@@ -258,11 +254,11 @@ body { font-size: 1.0625rem; }
 .stat-big,
 .owasp-icon,
 .hobby-icon,
-.client-icon { color: var(--dp-lime); }
+.client-icon { color: var(--dp-accent); }
 
 /* Hub: slabs on a shallow stage. */
 .project-grid { perspective: 1400px; }
-.card-icon { color: var(--dp-lime); }
+.card-icon { color: var(--dp-accent); }
 .card-title { font-family: var(--cs-display); font-weight: 700; letter-spacing: -0.02em; }
 
 @media (max-width: 600px) {
@@ -278,7 +274,7 @@ body { font-size: 1.0625rem; }
 .contact-form {
     background: var(--dp-surface);
     border: 1px solid var(--dp-line);
-    border-radius: 12px;
+    border-radius: 6px;
     box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
     backdrop-filter: blur(12px);
 }
@@ -297,15 +293,15 @@ body { font-size: 1.0625rem; }
 }
 
 .form-input:focus, .form-textarea:focus {
-    border-color: var(--dp-lime);
-    box-shadow: 0 0 0 2px rgb(240 163 94 / 0.25), 0 0 16px rgb(240 163 94 / 0.2);
+    border-color: var(--dp-accent);
+    box-shadow: 0 0 0 2px rgb(169 202 255 / 0.25), 0 0 16px rgb(169 202 255 / 0.2);
     outline: none;
 }
 
 .form-submit {
     border-radius: 8px;
-    background: var(--dp-lime);
-    color: #1a1007;
+    background: var(--dp-accent);
+    color: #101113;
     font-family: var(--cs-display);
     font-weight: 600;
 }

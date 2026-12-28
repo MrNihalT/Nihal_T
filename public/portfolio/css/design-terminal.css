@@ -1,210 +1,88 @@
-/*
- * Design 07 — Terminal.
- * One monospace (Fira Code) at a single size, hierarchy by colour and weight
- * only, the way a real shell reads. Prompt in two quiet colours, commands in
- * bright white, output in the normal foreground, metadata dimmed.
- * tmux-style status line on top doubles as the site navigation.
- */
-:root {
-    --tm-bg: #15171c;
-    --tm-bg-2: #1b1e25;
-    --tm-line: #2a2e37;
-    --tm-fg: #d4d7dd;
-    --tm-bright: #ffffff;
-    --tm-dim: #8d939e;      /* 6.2:1 on bg */
-    --tm-user: #72d3b8;     /* prompt user */
-    --tm-path: #e6c07b;     /* prompt path, amber */
-    --tm-link: #8fb7ff;
-    --tm-ok: #9fd68a;
-    --tm-err: #f2907f;
-    --tm-sel: #e6c07b;
-    --focus: var(--tm-path);
-    --focus-width: 2px;
-
-    --tm-font: 'Fira Code Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    --tm-size: clamp(0.8125rem, 0.78rem + 0.2vw, 0.9375rem);
-    --tm-lh: 1.65;
-    --tm-pad: clamp(0.85rem, 3vw, 2rem);
-    --tm-measure: 96ch;
-    --tm-status-h: 2.25rem;
-    --tm-keys-h: 3.5rem;
-
-    --reveal-from: none;
-    --reveal-dur: 1ms;
-
-    --dock-bottom: calc(var(--tm-keys-h) + 12px);
-    --dock-bg: var(--tm-bg-2);
-    --dock-fg: var(--tm-fg);
-    --dock-accent: var(--tm-path);
-    --dock-accent-fg: var(--tm-bg);
-    --dock-border: 1px solid var(--tm-line);
-    --dock-radius: 4px;
-    --dock-btn-radius: 3px;
-    --dock-font: var(--tm-font);
-    --dock-shadow: none;
-    --dock-clearance: calc(var(--tm-keys-h) + 88px);
-}
-
-html {
-    scroll-padding-top: calc(var(--tm-status-h) + 1rem);
-    scrollbar-color: var(--tm-line) var(--tm-bg);
-    color-scheme: dark;
-}
+@import "./mac-terminal.css";
 
 body {
-    background: var(--tm-bg);
+    background: #202937;
+    font: 14px/1.5 var(--tm-font);
     color: var(--tm-fg);
-    font-family: var(--tm-font);
-    font-size: calc(var(--tm-size) * var(--tm-scale, 1));
-    line-height: var(--tm-lh);
-    font-variant-ligatures: contextual;
-    caret-color: var(--tm-path);
+    font-variant-ligatures: none;
 }
-
-::selection { background: var(--tm-sel); color: var(--tm-bg); }
-
-:where(.tm) a { color: inherit; }
-
-/* ---------- Status line (navigation) ---------- */
-
-.tm-status {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: stretch;
-    min-height: var(--tm-status-h);
-    background: var(--tm-path);
-    color: var(--tm-bg);
-    font-size: 0.8125rem;
+::selection { background: #35577e; color: white; }
+.tm-desktop {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    height: 100dvh;
+    padding: clamp(1rem, 5vh, 4rem) 5vw calc(86px + env(safe-area-inset-bottom));
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+    background: url('../assets/coast.svg') center / cover;
 }
-
-.tm-status__session,
-.tm-status__host {
-    display: flex;
-    align-items: center;
-    padding: 0 0.75rem;
+.tm {
+    display: grid;
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+    width: min(1020px, 100%);
+    height: min(820px, 100%);
+    overflow: hidden;
     background: var(--tm-bg);
-    color: var(--tm-path);
-    font-weight: 600;
-    white-space: nowrap;
+    border: 1px solid #ffffff38;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px #0009, 0 22px 62px #0007;
 }
-
-.tm-status__host { margin-left: auto; background: var(--tm-line); color: var(--tm-fg); }
-
-.tm-windows { min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.tm-windows ul { display: flex; height: 100%; }
-
+.tm[hidden], .tm.is-minimized > :not(.tm-status) { display:none; }
+.tm.is-zoomed { position:fixed; inset:0 0 auto; width:100%; height:calc(100dvh - 80px - env(safe-area-inset-bottom)); border-radius:0; }
+.tm.is-minimized { height:auto; width:min(100%,430px); align-self:end; position:static; border-radius:10px; }
+.tm-status, .tm-launch {
+    background: linear-gradient(#414143,#373739);
+    font: 600 13px var(--tm-ui);
+    color: #dedee2;
+    text-align: center;
+}
+.tm-launch { padding: 12px 20px; border-radius:10px; border:1px solid #ffffff40; cursor:pointer; }
+.tm-status { display:grid; place-items:center; position:relative; min-height:36px; }
+.tm-title { display:flex; align-items:center; white-space:pre; }
+.tm-title svg { margin-right:6px; }
+.tm-lights { position:absolute; left:10px; display:flex; }
+.tm-lights button { background:none; border:0; width:21px; height:26px; cursor:pointer; display:grid; place-items:center; padding:0; }
+.tm-lights button::before { content:''; width:12px; height:12px; background:#ff5f57; border-radius:50%; color:#000a; font:bold 11px/12px var(--tm-ui); }
+.tm-lights [data-window=minimize]::before { background:#ffbd2e; }
+.tm-lights [data-window=zoom]::before { background:#28c840; }
+.tm-lights:hover [data-window=close]::before { content:'×'; }
+.tm-lights:hover [data-window=minimize]::before { content:'−'; }
+.tm-lights:hover [data-window=zoom]::before { content:'+'; }
+.tm-windows { overflow:auto; scrollbar-width:none; background:#28282a; border-bottom:1px solid #111; }
+.tm-windows ul { display:flex; }
+.tm-windows li { flex:1; }
 .tm-windows a {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    min-height: 36px;
-    padding: 0 0.7rem;
-    text-decoration: none;
-    white-space: nowrap;
+    display:block; padding:8px 12px; font: 13px var(--tm-ui); text-align:center; text-decoration:none;
+    border-right:1px solid #424244; color:#d1d1d6; white-space:nowrap;
 }
-
-.tm-windows a[aria-current='true'],
-.tm-windows a:focus-visible {
-    background: var(--tm-bg);
-    color: var(--tm-path);
-    outline: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tm-windows a:hover { background: color-mix(in srgb, var(--tm-bg) 15%, transparent); }
-}
-
-/* ---------- Screen ---------- */
-
+.tm-windows a:hover, .tm-windows a:focus-visible { background:#464649; color:white; }
 .tm-screen {
-    max-width: calc(var(--tm-measure) + 2 * var(--tm-pad));
-    padding: var(--tm-pad) var(--tm-pad) var(--dock-clearance);
+    overflow:auto; scrollbar-color:#626264 transparent; scrollbar-width:thin;
+    scroll-padding:16px; padding:16px 20px; overflow-wrap:anywhere;
 }
-
-.tm-block,
-.tm-entry {
-    padding-bottom: 1.4em;
-}
-
-.tm-block[hidden] { display: none; }
-
-.tm-cmd {
-    color: var(--tm-bright);
-    overflow-wrap: anywhere;
-}
-
-.tm-ps1 { margin-right: 0.6ch; font-weight: 500; }
-.tm-ps1__user { color: var(--tm-user); }
-.tm-ps1__path { color: var(--tm-path); }
-.tm-cmd__text { color: var(--tm-bright); }
-
-/* Section headings read as output headers, not page titles. */
-.tm-heading {
-    margin-top: 0.4em;
-    color: var(--tm-bright);
-    font-size: inherit;
-    font-weight: 600;
-}
-
-.tm-heading::before { content: '## '; color: var(--tm-dim); font-weight: 400; }
-
-.tm-out > * + * { margin-top: 0.7em; }
-.tm-out p { max-width: 80ch; }
-
-.tm-name {
-    margin-top: 0.4em;
-    color: var(--tm-bright);
-    font-size: clamp(1.75rem, 1rem + 3.5vw, 3.25rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-}
-
-.tm-role { color: var(--tm-path); margin-top: 0.4em; }
-.tm-tagline { max-width: 62ch; margin-top: 0.6em; }
-.tm-block--motd > .tm-dim { margin-top: 0.9em; }
-
-.tm-dim { color: var(--tm-dim); }
-.tm-ok { color: var(--tm-ok); }
-.tm-err { color: var(--tm-err); }
-.tm-warn { color: var(--tm-path); }
-
-.tm kbd {
-    padding: 0 0.3ch;
-    border: 1px solid var(--tm-line);
-    border-radius: 3px;
-    font: inherit;
-}
-
-.tm-link {
-    color: var(--tm-link);
-    text-decoration: underline;
-    text-decoration-color: rgb(143 183 255 / 0.4);
-    text-underline-offset: 0.2em;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tm-link:hover { background: var(--tm-link); color: var(--tm-bg); text-decoration: none; }
-}
-
-/* Inline command chips: look like commands, act like buttons. */
-.tm-inline {
-    display: inline;
-    padding: 0 0.4ch;
-    border: 1px dashed rgb(230 192 123 / 0.55);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--tm-path);
-    font: inherit;
-    cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tm-inline:hover { background: var(--tm-path); border-color: var(--tm-path); color: var(--tm-bg); }
-}
-
+.tm-screen:focus-visible { outline-offset:-2px; }
+.tm-block, .tm-entry { padding-bottom:1.4em; }
+.tm-cmd { margin-bottom:.45em; color:var(--tm-bright); }
+.tm-ps1 { white-space:nowrap; color:var(--tm-fg); margin-right:.8ch; }
+.tm-ps1__path { color:var(--tm-path); }
+.tm-heading { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.tm-name { font-size:1.6em; line-height:1.25; letter-spacing:-.04em; margin-bottom:.18em; }
+.tm-role { color:var(--tm-user); }
+.tm-guide { margin-top:.85em; }
+.tm-out p { max-width:94ch; }
+.tm-out > * + * { margin-top:.65em; }
+.tm-out a + a { margin-left:1.5ch; }
+.tm-files { display:grid; gap:3px; }
+.tm-files li { display:grid; grid-template-columns:26ch 1fr; gap:1ch; }
+.tm-files a { text-decoration:none; font-weight:600; width:fit-content; }
+.tm-files + a { display:inline-block; margin-top:.7em; }
+.tm-inline { font:inherit; cursor:pointer; border:none; padding:0; background:none; color:var(--tm-link); }
+.tm-link, .tm-inline { color:var(--tm-link); text-underline-offset:3px; }
+.tm-link:hover, .tm-inline:hover { text-decoration:underline; }
+.tm-dim { color:var(--tm-dim); }
+.tm-ok { color:var(--tm-ok); }
+.tm-err { color:var(--tm-err); }
+.tm-warn { color:var(--tm-path); }
 /* key/value output */
 .tm-kv { display: grid; gap: 0.1em; }
 .tm-kv div { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 1ch; }
@@ -286,7 +164,8 @@ body {
     align-items: center;
     gap: 0;
     min-height: 44px;
-    margin-top: 0.4em;
+    padding:0 20px;
+    border-top: 1px solid #ffffff17;
 }
 
 .tm-prompt label { flex: none; white-space: nowrap; }
@@ -329,47 +208,19 @@ body {
 
 .tm-footer { margin-top: 2.5em; }
 
-/* ---------- Command keys (touch-friendly shortcuts) ---------- */
-
-.tm-keys {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 30;
-    display: flex;
-    gap: 0.4rem;
-    min-height: var(--tm-keys-h);
-    padding: 0.5rem var(--tm-pad) calc(0.5rem + env(safe-area-inset-bottom));
-    overflow-x: auto;
-    background: var(--tm-bg-2);
-    border-top: 1px solid var(--tm-line);
-    scrollbar-width: none;
-}
-
-.tm-key {
-    flex: none;
-    min-height: 40px;
-    padding: 0 0.9rem;
-    border: 1px solid var(--tm-line);
-    border-radius: 4px;
-    background: var(--tm-bg);
-    color: var(--tm-fg);
-    font: inherit;
-    cursor: pointer;
-    transition: transform var(--dur-press) var(--ease-out);
-}
-
-.tm-key:active { transform: scale(var(--press-scale)); }
-
-@media (hover: hover) and (pointer: fine) {
-    .tm-key:hover { border-color: var(--tm-path); color: var(--tm-path); }
-}
-
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 640px) {
-    .tm-status__host { display: none; }
+    .tm-desktop { padding: 10px 8px calc(78px + env(safe-area-inset-bottom)); }
+    .tm-screen { padding:14px 12px; }
+    .tm-prompt { padding:6px 12px; }
+    .tm-input { font-size:16px; min-height:28px; }
+    .tm-files li { grid-template-columns:1fr; gap:0; padding-bottom:6px; }
+    .tm-files span { font-size:12px; }
+    .tm-lights button { width:24px; height:32px; }
+    .tm-size { display:none; }
+    .tm-windows a { padding:11px 4px; font-size:clamp(11px, 3.25vw, 13px); }
+    .tm-status { min-height:40px; }
     .tm-kv div { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .tm-help div { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 0.4em; }
     .tm-project { grid-template-columns: minmax(0, 1fr); }
@@ -382,47 +233,3 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .tm-cursor { animation: none; }
 }
-
-/* ---------- Generative variations (data-v-* set by js/generative-ui.js) ----------
-   frame, prompt, intro and listing are real terminal habits: a full-screen
-   session or a windowed one, a long or short PS1, `whoami` or a README as the
-   greeting, a long or short project listing. Prompt and intro are rendered by
-   terminal.js; frame and listing are styled here. */
-
-/* Frame "window": the session sits in a terminal window on the desktop colour. */
-@media (min-width: 900px) {
-    [data-v-frame='window'] body { background: var(--tm-bg-2); }
-    [data-v-frame='window'] .tm-screen {
-        margin: 2rem auto 0;
-        padding-top: calc(var(--tm-pad) + 2rem);
-        position: relative;
-        background: var(--tm-bg);
-        border: 1px solid var(--tm-line);
-        border-radius: 6px;
-        box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
-    }
-    /* Title bar: three window buttons drawn as dots; decorative only. */
-    [data-v-frame='window'] .tm-screen::before {
-        content: '';
-        position: absolute;
-        inset: 0 0 auto;
-        height: 2rem;
-        border-bottom: 1px solid var(--tm-line);
-        background:
-            radial-gradient(circle at 1rem 50%, var(--tm-err) 0.3rem, transparent 0.34rem),
-            radial-gradient(circle at 1.9rem 50%, var(--tm-path) 0.3rem, transparent 0.34rem),
-            radial-gradient(circle at 2.8rem 50%, var(--tm-ok) 0.3rem, transparent 0.34rem),
-            var(--tm-bg-2);
-        border-radius: 6px 6px 0 0;
-    }
-}
-
-/* Listing "compact": `projects --short`, two columns of name and kind; the summary stays, dimmed. */
-@media (min-width: 900px) {
-    [data-v-listing='compact'] .tm-block .tm-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3ch; }
-    [data-v-listing='compact'] .tm-block .tm-project__summary { color: var(--tm-dim); }
-}
-[data-v-listing='compact'] .tm-block .tm-project__links .tm-inline { display: none; }
-
-/* Intro "readme": the greeting is a rendered README, so the name carries a heading mark. */
-.tm-name__mark { color: var(--tm-dim); font-weight: 400; }

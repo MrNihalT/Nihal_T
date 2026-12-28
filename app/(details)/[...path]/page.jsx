@@ -1,3 +1,4 @@
+import { caseStudies } from "../../../lib/caseStudies";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -10,7 +11,7 @@ const pages = {
   about: [
     "About",
     "About Nihal T",
-    "Full stack developer from Kerala, India. I work with React, Django and PostgreSQL.",
+    "Full Stack Developer · MCA Student at St. Joseph’s College (Autonomous), Devagiri.",
   ],
   achievements: [
     "Achievements",
@@ -37,7 +38,7 @@ async function details(params) {
   const project = slug && content.projects.find((p) => p.slug === slug);
   if (slug && !project) notFound();
   const [label, title, description] = project
-    ? [project.name, project.name, project.kicker]
+    ? [project.name, project.name, caseStudies.get(project.slug)?.subtitle ?? project.kicker]
     : pages[key];
   return { key, project, content, label, title, description, url: "/" + path.join("/") };
 }
@@ -95,39 +96,172 @@ function Action({ href, icon, children, primary = false }) {
   );
 }
 
+function StudySection({ heading, children }) {
+  return (
+    <>
+      <hr className="section-divider" />
+      <Section heading={heading}>{children}</Section>
+    </>
+  );
+}
+
+function StudyDetails({ study }) {
+  return (
+    <>
+      <StudySection heading="How the Project Works">
+        <div className="flow-steps">
+          {study.steps.map(([label, text], i) => (
+            <div key={label} className="flow-step">
+              <div className="step-num">{i + 1}</div>
+              <div className="step-text">
+                <strong>{label}</strong> — {text}
+              </div>
+            </div>
+          ))}
+        </div>
+      </StudySection>
+      <StudySection heading="Tools & Technologies">
+        <Table rows={study.tools} />
+        <div>
+          <p className="lang-title">Language Breakdown</p>
+          <div className="lang-bar" aria-hidden="true">
+            {study.languages.map(([label, value]) => (
+              <div className="lang-seg" key={label} style={{ width: value + "%" }} />
+            ))}
+          </div>
+          <div className="lang-legend">
+            {study.languages.map(([label, value]) => (
+              <span key={label}>
+                <span className="lang-swatch" />
+                {label} {value}%
+              </span>
+            ))}
+          </div>
+        </div>
+      </StudySection>
+      <StudySection heading="Skills Achieved">
+        <div className="skills-grid">
+          {study.skills.map(([name, desc]) => (
+            <div className="skill-card" key={name}>
+              <h3 className="skill-name">{name}</h3>
+              <p className="skill-desc">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </StudySection>
+      <StudySection heading="Key Features">
+        <ul className="feature-list">
+          {study.features.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
+      </StudySection>
+    </>
+  );
+}
+
+function StudyArchitecture({ study }) {
+  return (
+    <>
+      <StudySection heading="Folder Structure">
+        <div className="code-block" tabIndex={0} role="region" aria-label="Folder structure">
+          <pre>
+            <code>{study.folders}</code>
+          </pre>
+        </div>
+      </StudySection>
+      <StudySection heading="System Architecture">
+        <div className="arch-diagram">
+          {study.architecture.map(([title, items], i) => (
+            <Fragment key={title}>
+              {i > 0 && (
+                <div className="arch-arrow" aria-hidden="true">
+                  ↕
+                </div>
+              )}
+              <div className="arch-layer">
+                <h3 className="arch-layer-title">{title}</h3>
+                <div className="arch-items">
+                  {items.map((item) => (
+                    <span key={item} className="arch-item">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+      </StudySection>
+      <StudySection heading="Collaborators">
+        {study.team.map(([name, handle, role]) => (
+          <div key={handle} className="collab-card collab-card--stacked">
+            <div className="row-center">
+              <div className="collab-avatar" aria-hidden="true">
+                {name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")
+                  .toUpperCase()}
+              </div>
+              <div className="collab-info">
+                <h3 className="collab-name">
+                  {name} {handle === "shamil-tp" && <span className="role-badge">Repository owner</span>}
+                </h3>
+                <p className="collab-role">{role}</p>
+              </div>
+            </div>
+            <div className="row-wrap">
+              <a className="collab-link" href={"https://github.com/" + handle}>
+                <i className="bi bi-github" /> {handle}
+              </a>
+              {handle === "shamil-tp" && (
+                <a className="collab-link" href={study.reference}>
+                  Shamil’s case study ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </StudySection>
+    </>
+  );
+}
+
+function StudySidebar({ study }) {
+  return (
+    <>
+      <Widget title="Project Metrics">
+        <div className="metric-grid">
+          {study.metrics.map(([value, label]) => (
+            <div className="metric-item" key={label}>
+              <span className="m-val">{value}</span>
+              <span className="m-label">{label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="meta">
+          Figures from our <a href={study.reference}>2026 project snapshot</a>.
+        </p>
+      </Widget>
+      <Widget title="CI/CD Pipeline">
+        {study.pipeline.map(([label, text]) => (
+          <div key={label} className="custom-metric-row">
+            <div>
+              <div className="cm-label">{label}</div>
+              <div className="cm-note">{text}</div>
+            </div>
+          </div>
+        ))}
+      </Widget>
+    </>
+  );
+}
+
 function CaseStudy({ p, content }) {
   const event = content.achievements.find((a) => a.project === p.slug);
-  const team = p.slug === "opspilot" || p.slug === "regretmap";
-  const steps = {
-    opspilot: [
-      [
-        "Detect",
-        "Health checks flag a failing service. The incident timeline puts those failures next to recent deployments.",
-      ],
-      [
-        "Investigate",
-        "OpsPilot gathers service logs and changes from GitHub. The assistant uses that evidence to suggest a cause and a possible fix.",
-      ],
-      [
-        "Review",
-        "An operator can inspect the evidence and approve or reject the proposed action. After approval, the system runs the action and checks the service again.",
-      ],
-    ],
-    regretmap: [
-      [
-        "Explore",
-        "Select a place on the map to see what travellers wish they had known before visiting.",
-      ],
-      [
-        "Contribute",
-        "Travellers can add a story at a location and comment on other people’s experiences.",
-      ],
-      [
-        "Ask",
-        "The assistant uses the stories to answer questions about a destination while the map stays available.",
-      ],
-    ],
-  }[p.slug];
+  const study = caseStudies.get(p.slug);
+  const github = p.source?.startsWith("https://github.com/") ? p.source.replace(/\/$/, "") : null;
   return (
     <>
       <div className="main-column">
@@ -138,74 +272,90 @@ function CaseStudy({ p, content }) {
                 {s}
               </p>
             ))}
+            {study && <p>{study.overview}</p>}
           </div>
           <Table
             rows={[
-              ["Type", p.kicker],
-              ["Technologies", p.stack.join(", ")],
+              ["Project type", p.kicker],
               ...(event
                 ? [
-                    ["Event", <a href="/achievements">{event.event}</a>],
+                    [
+                      "Hackathon",
+                      <a href={"/achievements#event-" + event.id}>
+                        {event.event} · {event.org}
+                      </a>,
+                    ],
                     ["Team result", event.result],
+                  ]
+                : []),
+              ...(study
+                ? [
+                    ["My role", study.role],
+                    ["Team", study.team.length + " developers"],
+                  ]
+                : [["Technologies", p.stack.join(", ")]]),
+              ...(github
+                ? [
+                    [
+                      "Repository",
+                      <a className="mono-link" href={github}>
+                        {github.replace("https://github.com/", "")}
+                      </a>,
+                    ],
+                  ]
+                : []),
+              ...(p.live
+                ? [
+                    [
+                      "Live project",
+                      <a className="mono-link" href={p.live.href}>
+                        {new URL(p.live.href).hostname}
+                      </a>,
+                    ],
                   ]
                 : []),
             ]}
           />
         </Section>
-        {steps && (
-          <>
-            <hr className="section-divider" />
-            <Section heading="How the Project Works">
-              <div className="flow-steps">
-                {steps.map(([label, text], i) => (
-                  <div className="flow-step" key={label}>
-                    <div className="step-num">{i + 1}</div>
-                    <div className="step-text">
-                      <strong>{label}</strong> — {text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          </>
-        )}
-        {p.contribution && (
-          <>
-            <hr className="section-divider" />
-            <Section heading="My Contribution">
+        {study && <StudyDetails study={study} />}
+        {(p.contribution || study) && (
+          <StudySection heading="My Contribution">
+            {p.contribution && (
               <div className="prose">
                 <p>{p.contribution}</p>
               </div>
-              {p.source?.startsWith("https://github.com/") && (
-                <a className="link-btn primary" href={p.source + "/commits?author=MrNihalT"}>
+            )}
+            {study && (
+              <ul className="feature-list">
+                {study.commits.map(([label, sha]) => (
+                  <li key={sha}>
+                    {label}{" "}
+                    {github && (
+                      <a href={github + "/commit/" + sha} className="mono-link">
+                        {sha.slice(0, 7)} ↗
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {github && (
+              <div className="row-wrap">
+                <a className="link-btn primary" href={github + "/commits?author=MrNihalT"}>
                   <i className="bi bi-git" />
                   View my commits
                 </a>
-              )}
-            </Section>
-          </>
-        )}
-        {team && (
-          <>
-            <hr className="section-divider" />
-            <Section heading="Collaborators">
-              <div className="prose">
-                <p>
-                  Built with <a href="https://shamiltp.me/">Shamil TP</a>
-                  {p.slug === "opspilot" && (
-                    <>
-                      , <a href="https://github.com/GiftyMerin">GiftyMerin</a> and{" "}
-                      <a href="https://github.com/ekthavijayesh">ekthavijayesh</a>
-                    </>
-                  )}
-                  .
-                </p>
+                <a className="link-btn" href={github}>
+                  Full repository
+                </a>
               </div>
-            </Section>
-          </>
+            )}
+          </StudySection>
         )}
+        {study && <StudyArchitecture study={study} />}
       </div>
       <aside className="sidebar-column">
+        {study && <StudySidebar study={study} />}
         <Widget title="Tech Stack">
           <div className="prose">
             <ul>

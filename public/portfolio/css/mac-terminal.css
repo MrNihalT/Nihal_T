@@ -1,0 +1,27 @@
+/* Shared by the shell and the documents opened from it. */
+:root {
+    --tm-bg: #1e1e1e;
+    --tm-bg-2: #2d2d2f;
+    --tm-line: #474749;
+    --tm-fg: #e5e5e7;
+    --tm-bright: #fff;
+    --tm-dim: #b0b0b5;
+    --tm-user: #a0dda6;
+    --tm-path: #a1cbff;
+    --tm-link: #89c1ff;
+    --tm-ok: #a0dda6;
+    --tm-err: #ff948d;
+    --tm-font: Menlo, "SFMono-Regular", Monaco, "Fira Code Variable", Consolas, monospace;
+    --tm-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --dock-bg: var(--tm-bg-2);
+    --dock-fg: var(--tm-fg);
+    --dock-accent: #e7e7ea;
+    --dock-accent-fg: #171719;
+    --dock-border: 1px solid #ffffff2b;
+    --dock-radius: 12px;
+    --dock-btn-radius: 8px;
+    --dock-font: var(--tm-ui);
+    --dock-shadow: 0 8px 22px #0003;
+    --focus: var(--tm-path);
+    color-scheme: dark;
+}

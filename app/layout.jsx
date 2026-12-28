@@ -2,23 +2,19 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL("https://nihalt.in"),
   applicationName: "Nihal T Portfolio",
-  title: "Nihal T | Full Stack Developer in Kerala",
+  title: "Nihal T | Full Stack Developer · MCA Student",
   description:
-    "Full-stack developer in Kerala, India. Explore Nihal T’s work with React, Django and PostgreSQL, including OpsPilot, RegretMap and Byway.",
+    "Full stack developer from Kerala and MCA student at St. Joseph’s College, Devagiri. Explore RegretMap, OpsPilot and Byway.",
   keywords: [
     "Nihal T",
     "Nihalt",
     "nihal t",
     "nihalt",
     "Nihal Developer",
-    "Full Stack Developer in Kerala",
+    "Full Stack Developer · MCA Student",
     "Web Developer in Kozhikode",
-    "React Developer",
-    "Django Developer",
-    "Mobile App Developer",
-    "Best Web Developer in Kerala",
+    "MCA Devagiri",
     "Kerala Web Developer",
-    "React Native Developer",
   ],
   authors: [{ name: "Nihal T" }],
   creator: "Nihal T",
@@ -30,18 +26,16 @@ export const metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Nihal T | Full Stack Developer",
-    description:
-      "Projects, open source contributions and hackathons from Kerala, India.",
+    title: "Nihal T | Full Stack Developer · MCA Student",
+    description: "Projects, open source contributions and hackathons from Kerala, India.",
     url: "https://nihalt.in/",
     type: "website",
     images: ["/taj.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nihal T | Full Stack Developer in Kerala",
-    description:
-      "Portfolio of Nihal T - Full Stack Web & Mobile Developer from Kerala.",
+    title: "Nihal T | Full Stack Developer · MCA Student",
+    description: "Portfolio of Nihal T - Full Stack Developer · MCA Student in Kerala.",
     images: ["/taj.jpg"],
   },
   verification: {
@@ -66,7 +60,8 @@ export default function RootLayout({ children }) {
     name: "Nihal T",
     url: "https://nihalt.in",
     image: "https://nihalt.in/taj.jpg",
-    jobTitle: "Full Stack Web & Mobile Developer",
+    jobTitle: "Full Stack Developer",
+    affiliation: { "@type": "CollegeOrUniversity", name: "St. Joseph’s College (Autonomous), Devagiri" },
     worksFor: {
       "@type": "Organization",
       name: "Freelance",
@@ -78,16 +73,13 @@ export default function RootLayout({ children }) {
       "https://www.instagram.com/_nihaal_t",
     ],
     description:
-      "Nihal T is a full stack web developer from Kerala, specializing in React and Django",
+      "Nihal T is a full stack developer from Kerala and an MCA student at St. Joseph’s College, Devagiri.",
   };
 
   return (
     <html lang="en">
       <head>
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-LTTC3D9FVX"
-        />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-LTTC3D9FVX" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
