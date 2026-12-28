@@ -233,3 +233,28 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .tm-cursor { animation: none; }
 }
+
+@media (max-width:760px) {
+    .tm-desktop {padding:8px 7px calc(64px + env(safe-area-inset-bottom))}
+    .tm.is-zoomed {height:calc(100dvh - 53px - env(safe-area-inset-bottom))}
+    .tm-files a {display:flex;align-items:center;min-height:40px}
+    .tm-files li {gap:0;padding:0}
+    .tm-files li span {margin-top:-6px}
+    .tm-screen {scroll-padding-bottom:10px}
+    .tm-windows a {line-height:22px}
+    .tm-lights button {width:26px;height:38px}
+    .tm-lights {left:5px}
+    .tm-guide {line-height:1.8}
+    .tm-prompt {padding:0 12px;flex-wrap:nowrap}
+    .tm-prompt label {width:auto}
+    .tm-prompt .tm-input {min-height:46px}
+    .tm-prompt .tm-ps1 {font-size:0}
+    .tm-prompt .tm-ps1::after {content:"~ %";font-size:14px;margin-right:1ch}
+    .tm-launch {min-height:44px}
+    .tm-screen .tm-events {font-size:1em}
+}
+
+/* The transcript owns scrolling. Keep hidden output headings inside its bounds. */
+html[data-page="home"], html[data-page="home"] body {overflow:hidden}
+.tm-screen {position:relative;overscroll-behavior:contain}
+.tm-prompt {position:relative}

@@ -1,0 +1,222 @@
+:root {
+  --ix-ink: #172e2c;
+  --ix-green: #006951;
+  --ix-muted: #536963;
+  --ix-line: #d5dcd6;
+  --ix-font: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --ix-mono: "IBM Plex Mono", monospace;
+  --dock-bg: #fff;
+  --dock-fg: var(--ix-ink);
+  --dock-accent: var(--ix-green);
+  --dock-accent-fg: white;
+  --dock-border: 1px solid var(--ix-line);
+  --dock-shadow: 0 6px 24px #10322912;
+  --focus: var(--ix-green);
+  scroll-padding-block: 20px 84px;
+}
+body {
+  background: #f8f9f6;
+  color: var(--ix-ink);
+  font: 1.0625rem/1.5 var(--ix-font);
+}
+.ix {
+  width: min(100% - 40px, 760px);
+  margin: auto;
+  padding: clamp(32px, 6vw, 76px) 0 calc(108px + env(safe-area-inset-bottom));
+}
+.ix a {
+  color: var(--ix-green);
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+.ix-hero,
+.ix > section {
+  padding-bottom: clamp(28px, 5vw, 44px);
+}
+.ix > section {
+  border-top: 1px solid var(--ix-line);
+  padding-top: 28px;
+}
+.ix-profile,
+.ix-title,
+.ix-links,
+.ix-filter,
+.ix-event {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ix-profile img {
+  width: clamp(62px, 12vw, 82px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.ix h1 {
+  font-size: clamp(2.1rem, 5vw, 3.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+.ix-profile p,
+.ix small,
+.ix-entry p,
+.ix output {
+  color: var(--ix-muted);
+  font-size: 0.925rem;
+  font-weight: 450;
+}
+.ix-intro {
+  max-width: 55ch;
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  margin: 20px 0 8px;
+  line-height: 1.45;
+}
+.ix-links {
+  gap: 0 clamp(12px, 3vw, 26px);
+  flex-wrap: wrap;
+}
+.ix-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+.ix-title,
+.ix-event {
+  justify-content: space-between;
+}
+.ix h2 {
+  font-size: clamp(1.45rem, 4vw, 1.85rem);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.ix output {
+  font: 12px var(--ix-mono);
+}
+.ix-filter {
+  gap: 6px;
+  margin: 18px 0 10px;
+  flex-wrap: wrap;
+}
+.ix-filter button {
+  background: transparent;
+  border: 1px solid var(--ix-line);
+  padding: 0 15px;
+  min-height: 44px;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.ix-filter button[aria-pressed="true"] {
+  background: var(--ix-ink);
+  border-color: var(--ix-ink);
+  color: white;
+}
+.ix-list li + li,
+.ix-event + .ix-event {
+  border-top: 1px solid var(--ix-line);
+}
+.ix .ix-entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  padding: 15px 0;
+}
+.ix h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.ix-symbol {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #d7ece2;
+  color: #13614e;
+}
+.ix-list li:nth-child(3n + 2) .ix-symbol {
+  background: #ede6d7;
+  color: #80591c;
+}
+.ix-list li:nth-child(3n + 3) .ix-symbol {
+  background: #dfe6f7;
+  color: #3c5789;
+}
+.ix-arrow {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ix-muted);
+}
+.ix-entry:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ix-event {
+  text-decoration: none;
+  padding: 16px 0;
+}
+.ix-event strong {
+  white-space: nowrap;
+  font: 600 0.9rem var(--ix-mono);
+}
+.ix small {
+  display: block;
+}
+.ix #about p,
+.ix article,
+.ix dl,
+.ix #contact > a {
+  margin-block: 14px;
+}
+.ix #contact > a {
+  display: inline-block;
+}
+.ix dl div {
+  display: grid;
+  grid-template-columns: minmax(96px, 23%) 1fr;
+  padding: 9px 0;
+  gap: 8px;
+}
+.ix dt {
+  font-weight: 700;
+}
+.ix .nt-extras {
+  padding: 0 0 40px;
+}
+.ix .nt-github,
+.ix .nt-client {
+  border-radius: 14px;
+  background: white;
+}
+.ix .nt-client img {
+  border-radius: 6px;
+}
+@media (max-width: 420px) {
+  .ix {
+    width: calc(100% - 32px);
+  }
+  .ix-profile p {
+    font-size: 0.85rem;
+  }
+  .ix-profile {
+    gap: 10px;
+  }
+  .ix-links a {
+    font-size: 0.875rem;
+  }
+  .ix-filter button {
+    font-size: 0.875rem;
+    padding: 0 11px;
+  }
+  .ix dl div {
+    display: block;
+  }
+  .ix-intro {
+    font-size: 1.05rem;
+  }
+}

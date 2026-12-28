@@ -893,3 +893,17 @@ body {
 }
 
 .br-more { display: flex; flex-wrap: wrap; gap: var(--br-s2); }
+
+@media (max-width:760px) {
+    .br-hero {grid-template-columns:minmax(0,1fr);padding-block:34px;gap:22px}
+    .br-hero__name {font-size:clamp(3rem,20vw,8rem);display:flex;gap:.09em;align-items:center}
+    .br-hero .br-hero__last {margin:0;line-height:1}
+    .br-sticker {display:none}
+    .br-hero__panel {margin:0;padding:clamp(12px,4vw,24px)}
+    .br-hero__role {font-size:clamp(11px,2.95vw,14px);padding-inline:6px}
+    .br-hero__tagline {font-size:clamp(1.05rem,4.75vw,1.4rem);line-height:1.32}
+    .br-hero__actions {gap:12px;margin-top:18px}
+    .br-hero__actions a {min-height:46px;justify-content:center;flex:auto;padding-inline:8px;font-size:clamp(.72rem,3vw,.9rem)}
+    .br-card a,.br-btn {min-height:44px}
+    .br-nav.is-open {padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-y:auto}
+}

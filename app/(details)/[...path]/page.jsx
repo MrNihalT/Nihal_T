@@ -1,3 +1,4 @@
+import { freelanceShowcase, githubCard } from "../../../lib/template/render-helpers";
 import { caseStudies } from "../../../lib/caseStudies";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
@@ -15,8 +16,8 @@ const pages = {
   ],
   achievements: [
     "Achievements",
-    "Achievements and certificates",
-    "Hackathons and events I’ve taken part in, with team results and links to what we built.",
+    "Hackathons & Achievements",
+    "The hackathons I’ve entered, what our teams built and how we placed.",
   ],
   projects: [
     "Projects",
@@ -393,19 +394,22 @@ function CaseStudy({ p, content }) {
 function Subpage({ section, content: c }) {
   if (section === "projects")
     return (
-      <div className="project-grid">
-        {c.projects.map((p) => (
-          <a className="project-card" key={p.id} href={p.caseStudy}>
-            <div className="card-icon">
-              <i className={"bi bi-" + p.icon} />
-            </div>
-            <div className="card-content">
-              <h2 className="card-title">{p.name}</h2>
-              <p className="card-desc">{p.kicker}</p>
-            </div>
-          </a>
-        ))}
-      </div>
+      <>
+        <div className="project-grid">
+          {c.projects.map((p) => (
+            <a className="project-card" key={p.id} href={p.caseStudy}>
+              <div className="card-icon">
+                <i className={"bi bi-" + p.icon} />
+              </div>
+              <div className="card-content">
+                <h2 className="card-title">{p.name}</h2>
+                <p className="card-desc">{p.kicker}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div className="nt-extras" dangerouslySetInnerHTML={{ __html: freelanceShowcase(c) }} />
+      </>
     );
   if (section === "achievements")
     return (
@@ -500,6 +504,7 @@ function Subpage({ section, content: c }) {
               </p>
             </Section>
             <hr className="section-divider" />
+            <div dangerouslySetInnerHTML={{ __html: githubCard() }} />
             <Section heading="Education">
               <Table rows={c.education.map((e) => [e.title, e.org + " · " + e.meta.join(" ")])} />
             </Section>

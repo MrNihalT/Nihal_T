@@ -6,6 +6,7 @@ import DesignShell from "./DesignShell";
 
 export default async function Home({ searchParams }) {
   const [content, params] = await Promise.all([getContent(), searchParams]);
+  if (params.project === "elara-stays") redirect("/projects#freelance");
   const selected = content.projects.find((p) => p.slug === params.project);
   if (selected) {
     const search = new URLSearchParams();

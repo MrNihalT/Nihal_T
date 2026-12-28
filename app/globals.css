@@ -14,6 +14,7 @@
 @import "@fontsource/silkscreen/latin-400.css";
 @import "../lib/template/tokens.css";
 @import "../lib/template/base.css";
+@import "../lib/template/panels.css";
 
 /* Avoid flashing the text-only version while Next hydrates. */
 @media (scripting: enabled) {

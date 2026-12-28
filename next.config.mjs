@@ -2,11 +2,14 @@
 const nextConfig = {
   devIndicators: false,
   async redirects() {
-    return ["skills", "experience"].map((section) => ({
-      source: "/" + section,
-      destination: "/#" + section,
-      permanent: true,
-    }));
+    return [
+      { source: "/projects/elara-stays", destination: "/projects#freelance", permanent: false },
+      ...["skills", "experience"].map((section) => ({
+        source: "/" + section,
+        destination: "/#" + section,
+        permanent: true,
+      })),
+    ];
   },
   experimental: {
     serverActions: {

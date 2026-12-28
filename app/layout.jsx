@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
     },
     sameAs: [
       "https://github.com/MrNihalT",
-      "https://www.linkedin.com/in/nihal-t-8863b3293",
+      "https://www.linkedin.com/in/mrnihalt",
       "https://twitter.com/_nihaal_t",
       "https://www.instagram.com/_nihaal_t",
     ],

@@ -824,3 +824,26 @@ body {
 /* Links at the foot of the Experience window. */
 .os-more { margin-top: var(--os-s3, 1rem); }
 .os-more a { display: inline-flex; align-items: center; min-height: 32px; }
+
+@media (max-width:760px) {
+    .os-wallpaper {padding:28px 16px 12px}
+    .os-hero__role {margin-top:10px;font-size:clamp(13px,3.6vw,16px)}
+    .os-hero__tagline {font-size:1rem;margin-top:10px}
+    .os-icons ul {grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 8px;gap:8px 2px}
+    .os-icon {padding:6px 0;font-size:clamp(11px,3.2vw,14px)}
+    .os-icon span {padding:1px}
+    .os-windows {padding-inline:9px;padding-bottom:calc(125px + env(safe-area-inset-bottom))}
+    .os-window__body {padding:12px;overflow:visible;overscroll-behavior:auto;overflow-wrap:anywhere}
+    .os-window .os-ctl {width:38px;min-height:38px}
+    .os-title {overflow-wrap:anywhere}
+    .os-titlebar {touch-action:pan-y}
+    .os-file__links {gap:8px}
+    .os-file__links .os-btn,.os-after .os-btn {min-height:44px}
+    .os-taskbar {bottom:calc(53px + env(safe-area-inset-bottom));height:48px;padding:4px}
+    .os-tray {display:none}
+    .os-tasks li {flex:1;min-width:0}
+    .os-task {width:100%;justify-content:center}
+    .os-startmenu.is-open {max-height:calc(100dvh - 110px);overflow:auto}
+    .os-startmenu a {min-height:44px}
+    .os-window .nt-github, .os-window .nt-freelance {padding:10px}
+}

@@ -629,10 +629,35 @@ body {
     .bp-nav a { min-height: 44px; font-size: 1rem; }
 }
 
-/* Narrow screens: the schedule carries the projects; the schematic needs width. */
+/* Narrow screens keep the interactive schematic beside a single project column. */
 @media (max-width: 760px) {
-    .bp-diagram,
-    .bp-detail { display: none; }
+    .bp-cover {padding-block:clamp(2rem,9vw,3.5rem);gap:14px}
+    .bp-cover__name {font-size:clamp(4rem,19vw,7rem)}
+    .bp-cover__role {font-size:clamp(1rem,4.8vw,1.25rem)}
+    .bp-cover__note {font-size:1rem;line-height:1.5;padding-left:12px}
+    .bp-cover__actions {margin-top:2px}
+    .bp-cover__actions .bp-btn {font-size:clamp(11px,3.2vw,13px);letter-spacing:0;padding-inline:10px;justify-content:center;flex:auto}
+    .bp-titleblock__meta > :first-child {display:none}
+    .bp-titleblock__meta > :last-child {text-align:right}
+    .bp-section {padding-block:32px}
+    .bp-section__head {margin-bottom:16px;gap:8px 12px}
+    .bp-section__no {width:34px;height:34px}
+    .bp-section h2 {font-size:clamp(1.4rem,6.5vw,2rem)}
+    .bp-diagram {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px clamp(28px,10vw,64px);padding-block:8px}
+    .bp-col {gap:7px}
+    .bp-col--left,.bp-col--right {grid-column:1}
+    .bp-col--hubs {grid-column:2;grid-row:1/3}
+    .bp-diagram .bp-col button {min-height:46px;padding:6px 7px;align-content:center;overflow-wrap:anywhere}
+    .bp-node__name,.bp-hub__name {font-size:clamp(.875rem,3.8vw,1rem);line-height:1.12;min-width:0}
+    .bp-node__kind,.bp-hub__count {display:none}
+    .bp-node__ref {font-size:10px}
+    .bp-detail {margin-block:20px 32px;padding:16px}
+    .bp-detail__links .bp-btn {padding-inline:8px;font-size:12px;letter-spacing:0}
+    .bp-btn,.bp-links a {min-height:44px}
+    .bp-links a {display:inline-flex;align-items:center}
+    .bp-table--legend th,.bp-table--legend td {display:block;width:100%;overflow-wrap:anywhere}
+    .bp-table--legend th {padding-bottom:2px;border-bottom:0}
+    .bp-table--legend td {border-top:0;padding-top:2px}
 
     .bp-section__note { grid-column: 1 / -1; }
     .bp-titleblock__meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -703,4 +728,16 @@ body {
     }
     [data-v-orientation='vertical'] .bp-col--hubs li { flex: 0 0 auto; }
     [data-v-orientation='vertical'] .bp-node { height: 100%; align-content: start; }
+}
+@media(max-width:760px){
+    .bp-diagram.is-tracing .bp-node:not(.is-on),
+    .bp-diagram.is-tracing .bp-hub:not(.is-on) {opacity:.78}
+    .bp-diagram .bp-node[aria-pressed="true"],.bp-diagram .bp-hub[aria-pressed="true"] {
+        box-shadow:inset 3px 0 var(--bp-red);
+    }
+    .bp-nav.is-open {max-height:60dvh;overflow-y:auto}
+}
+.bp-after {display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:480px){
+    .bp-after .bp-btn {flex:1 1 100%;justify-content:center}
 }

@@ -1,0 +1,366 @@
+html[data-design="os"][data-page="home"] .nt-clock {
+  display: none;
+}
+.nt-clock {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0.85em;
+  border-right: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.design-dock__label::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 1px 0;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(-45deg);
+}
+.choose-design[open] .design-dock__label::after {
+  transform: rotate(135deg);
+  margin-bottom: 3px;
+}
+.choose-design {
+  display: block;
+}
+.design-options {
+  left: auto;
+  right: 0;
+  width: max(100%, 12rem);
+  overscroll-behavior: contain;
+}
+.design-options a {
+  min-height: 44px;
+}
+.design-options a[aria-current]::after {
+  content: "✓";
+  float: right;
+}
+.nt-extras {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 62px);
+}
+.nt-github,
+.nt-freelance {
+  --edge: color-mix(in srgb, currentColor 22%, transparent);
+  min-width: 0;
+  container-type: inline-size;
+  text-align: left;
+}
+.nt-github {
+  border: 1px solid var(--edge);
+  padding: clamp(12px, 3vw, 28px);
+}
+.nt-github header,
+.nt-github footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.nt-github h2,
+.nt-freelance h2 {
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.nt-profile,
+.nt-domain {
+  font-size: 0.92em;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.nt-total {
+  font-size: 1rem;
+}
+.nt-calendar:not([hidden]) {
+  --empty: color-mix(in srgb, currentColor 11%, transparent);
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  gap: clamp(1px, 0.3cqw, 4px);
+  margin: 16px auto 10px;
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  width: 100%;
+  cursor: crosshair;
+}
+.nt-calendar span {
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+.nt-calendar i,
+.nt-scale i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: min(0.35cqw, 3px);
+  background: var(--empty, color-mix(in srgb, currentColor 11%, transparent));
+}
+.nt-calendar [data-level="1"],
+.nt-scale i:nth-child(2) {
+  background: var(--g1, #9be9a8);
+}
+.nt-calendar [data-level="2"],
+.nt-scale i:nth-child(3) {
+  background: var(--g2, #40c463);
+}
+.nt-calendar [data-level="3"],
+.nt-scale i:nth-child(4) {
+  background: var(--g3, #30a14e);
+}
+.nt-calendar [data-level="4"],
+.nt-scale i:nth-child(5) {
+  background: var(--g4, #216e39);
+}
+.nt-calendar .is-active {
+  outline: 2px solid currentColor;
+  z-index: 1;
+}
+.nt-github footer {
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.nt-scale {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.nt-scale i {
+  width: 10px;
+}
+@container (max-width:500px) {
+  .nt-calendar span {
+    font-size: 10px;
+  }
+  .nt-calendar span:nth-of-type(even) {
+    visibility: hidden;
+  }
+  .nt-calendar i {
+    aspect-ratio: 0.59;
+  }
+}
+.nt-clients {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+.nt-client {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-decoration: none;
+  min-width: 0;
+  color: inherit;
+  border: 1px solid var(--edge);
+  padding: clamp(14px, 2.5cqw, 24px);
+}
+.nt-client:hover {
+  border-color: currentColor;
+}
+.nt-client img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 832/507;
+  object-fit: cover;
+  border: 1px solid var(--edge);
+}
+.nt-client h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0 0.4rem;
+  line-height: 1.2;
+  font-size: 1.3em;
+}
+.nt-client p {
+  margin-bottom: 0.75rem;
+  font-size: max(15px, 0.97em);
+  line-height: 1.55;
+}
+.nt-domain {
+  margin-top: auto;
+}
+@container (max-width:610px) {
+  .nt-clients {
+    grid-template-columns: 1fr;
+  }
+}
+:is([data-design="terminal"], [data-design="depth"]) .nt-github {
+  --g1: #104627;
+  --g2: #197c3b;
+  --g3: #28ac52;
+  --g4: #62df78;
+}
+[data-design="blueprint"] .nt-github {
+  --g1: color-mix(in srgb, var(--bp-ink) 26%, transparent);
+  --g2: color-mix(in srgb, var(--bp-ink) 48%, transparent);
+  --g3: color-mix(in srgb, var(--bp-ink) 72%, transparent);
+  --g4: var(--bp-ink);
+}
+.bp .nt-extras {
+  border-top: var(--bp-rule);
+  max-width: none;
+  padding-inline: var(--bp-pad);
+}
+.bp .nt-github,
+.bp .nt-client {
+  border: var(--bp-rule);
+  background: var(--bp-vellum);
+}
+.bp .nt-extras h2 {
+  text-transform: uppercase;
+  font-stretch: 70%;
+  font-weight: 800;
+  color: var(--bp-ink);
+}
+.br .nt-github,
+.br .nt-client {
+  border: var(--br-border);
+  box-shadow: var(--br-shadow);
+}
+.br .nt-extras h2 {
+  text-transform: uppercase;
+}
+.ed-wrap + .nt-extras {
+  font-size: 1.15rem;
+}
+.os-window :is(.nt-github, .nt-freelance) {
+  margin-top: 16px;
+  padding: 12px;
+  box-shadow: var(--os-sunken);
+  background: var(--os-paper);
+}
+.os-window :is(.nt-github, .nt-freelance) h2,
+.tm-screen .nt-extras h2 {
+  font-size: 1.1em;
+}
+.tm-screen .nt-extras {
+  padding: 0;
+  max-width: 80ch;
+  margin: 0;
+  gap: 2em;
+}
+.tm-screen .nt-extras h2::before {
+  content: "# ";
+  color: var(--tm-dim);
+}
+.tm-screen .nt-profile,
+.tm-screen .nt-domain {
+  color: var(--tm-link);
+}
+.tm-screen .nt-extras .nt-client {
+  margin-left: 0;
+}
+[data-page="case"] .nt-extras {
+  padding-inline: 0;
+  max-width: none;
+}
+@media (max-width: 760px) {
+  html:has(.design-dock) {
+    scroll-padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  html:has(.design-dock) .design-dock {
+    width: 100%;
+    right: 0;
+    bottom: 0;
+    padding: 4px max(10px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+    border-radius: 0;
+    border-width: 1px 0 0;
+    font-size: 13px;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 -2px 14px #0001;
+  }
+  .design-dock .design-dock__kicker,
+  .design-dock .design-dock__index {
+    display: none;
+  }
+  .design-dock .design-dock__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 8px;
+    padding-inline: 4px;
+  }
+  .design-dock .design-dock__button {
+    min-width: 44px;
+    padding: 0 12px;
+    justify-content: center;
+  }
+  .design-dock .nt-clock {
+    padding: 0;
+    border: 0;
+    font: 12px/1.25 system-ui;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-design="os"][data-page="home"] .nt-clock {
+    display: inline-flex;
+  }
+  .nt-clock span {
+    display: none;
+  }
+  .design-dock .design-options {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    bottom: 100%;
+    max-height: 70dvh;
+    font-size: 15px;
+  }
+  .design-dock .design-options a {
+    padding: 15px;
+    min-height: 48px;
+  }
+  .design-dock .design-options a + a {
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  [data-page="case"] :is(.link-btn, .collab-link, .nav-links a) {
+    min-height: 44px;
+  }
+  [data-page="case"] .nav-links {
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  [data-page="case"]
+    :is(.main-column, .content-section, .header-info, .info-table td, .role-badge, .project-title) {
+    overflow-wrap: anywhere;
+  }
+  [data-page="case"] .footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  [data-page="case"] .form-input,
+  [data-page="case"] .form-textarea {
+    font-size: 16px;
+  }
+  [data-page="case"] .info-table a {
+    text-underline-offset: 3px;
+  }
+  .card-3d-wrapper button {
+    min-height: 44px;
+  }
+  html:has(:is(.form-input, .form-textarea):focus) .design-dock {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .design-dock__button span {
+    display: none;
+  }
+  .design-dock .design-dock__button {
+    padding: 0;
+  }
+}

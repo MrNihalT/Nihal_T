@@ -1,4 +1,5 @@
 import { registry } from "../lib/template/design-registry";
+import KeralaClock from "./KeralaClock";
 import Portfolio from "./Portfolio";
 import { sprite } from "../lib/template/sprite";
 
@@ -11,6 +12,7 @@ export default function DesignShell({ content, children }) {
       </a>
       {children}
       <aside className="design-dock" aria-label="Site design">
+        <KeralaClock />
         <details className="choose-design">
           <summary className="design-dock__label" aria-label="Choose a design">
             <span className="design-dock__kicker">Design</span>
@@ -27,7 +29,7 @@ export default function DesignShell({ content, children }) {
             ))}
           </nav>
         </details>
-        <button type="button" className="design-dock__button" id="surprise-me">
+        <button type="button" className="design-dock__button" id="surprise-me" aria-label="Surprise me">
           <svg className="icon" aria-hidden="true" focusable="false">
             <use href="#i-shuffle" />
           </svg>
