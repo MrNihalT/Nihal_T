@@ -44,6 +44,9 @@ function readProject(formData) {
   return {
     title: String(formData.get("title") || "").trim(),
     description: String(formData.get("description") || "").trim(),
+    ...(formData.has("contribution")
+      ? { contribution: String(formData.get("contribution")).trim() || null }
+      : {}),
     tech_stack: String(formData.get("tech_stack") || "")
       .split(",")
       .map((item) => item.trim())
@@ -320,4 +323,28 @@ export async function deleteCvAction(formData) {
   }
 
   redirect(adminStatusUrl({ cvDeleted: "1" }));
+}
+
+export async function saveAchievementAction(formData) {
+  await requireAdmin();
+  const client = requireAdminConfig();
+  const read = key => String(formData.get(key) || "").trim();
+  const id = read("id");
+  const row = {
+    title: read("title"),
+    event_dates: read("event_dates"),
+    venue: read("venue"),
+    result: read("result"),
+    description: read("description"),
+    project_id: read("project_id") || null,
+    certificate_url: read("certificate_url") || null,
+    display_order: Number(read("display_order")),
+    is_visible: formData.has("is_visible"),
+  };
+  const table = client.from("achievements");
+  const { error } = await (id ? table.update(row).eq("id", id) : table.insert(row));
+  if (error) redirect(adminStatusUrl({ achievementError: error.message }) + "#achievements");
+  revalidatePath("/");
+  revalidatePath("/admin");
+  redirect("/admin?achievementSaved=1#achievements");
 }

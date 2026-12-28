@@ -1,19 +1,10 @@
 import "./globals.css";
-import { Poppins } from "next/font/google";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-poppins",
-});
-
 export const metadata = {
   metadataBase: new URL("https://nihalt.in"),
   applicationName: "Nihal T Portfolio",
   title: "Nihal T | Full Stack Developer in Kerala",
   description:
-    "I'm Nihal T, a full-stack web developer from Kerala. I create fast, modern websites and apps using React, Django, and Flutter. Hire the best web developer in Kozhikode!",
+    "Full-stack developer in Kerala, India. Explore Nihal T’s work with React, Django and PostgreSQL, including OpsPilot, RegretMap and Byway.",
   keywords: [
     "Nihal T",
     "Nihalt",
@@ -41,7 +32,7 @@ export const metadata = {
   openGraph: {
     title: "Nihal T | Full Stack Developer",
     description:
-      "Explore my portfolio - projects, skills, and contact info. Let's build something amazing together!",
+      "Projects, open source contributions and hackathons from Kerala, India.",
     url: "https://nihalt.in/",
     type: "website",
     images: ["/taj.jpg"],
@@ -57,7 +48,7 @@ export const metadata = {
     google: "google-site-verification=bAuy1TxVc6-XqmCkwC8d2OVOeDMOr7VDkt1B6aqjewg",
   },
   icons: {
-    icon: "/taj.jpg",
+    icon: "/nihal.svg",
     apple: "/taj.jpg",
   },
 };
@@ -65,7 +56,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#161b1e",
+  themeColor: "#10161c",
 };
 
 export default function RootLayout({ children }) {
@@ -91,7 +82,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en">
       <head>
         <script
           async
@@ -112,7 +103,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
-      <body className={poppins.className}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

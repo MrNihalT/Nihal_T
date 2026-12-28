@@ -1,8 +1,10 @@
+import "./admin.css";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "../../lib/adminAuth";
-import { getAdminCvFiles, getLatestCv, getProjects } from "../../lib/portfolio";
+import { getAdminCvFiles, getLatestCv, getProjects, getAchievements } from "../../lib/portfolio";
 import { getSupabaseConfigStatus, hasAdminSupabaseConfig } from "../../lib/supabase";
 import {
+  saveAchievementAction,
   activateCvAction,
   createProjectAction,
   deleteCvAction,
@@ -46,7 +48,7 @@ function AdminLogin({ searchParams }) {
   );
 }
 
-function ProjectForm({ project, canWrite }) {
+function ProjectForm({ project, canWrite, upgraded }) {
   const action = project?.id ? updateProjectAction : createProjectAction;
   const techStack = Array.isArray(project?.tech_stack)
     ? project.tech_stack.join(", ")
@@ -63,6 +65,10 @@ function ProjectForm({ project, canWrite }) {
         Description
         <textarea name="description" defaultValue={project?.description || ""} rows={project?.id ? 5 : 6} required />
       </label>
+      {upgraded && <label>
+        My contribution
+        <textarea name="contribution" defaultValue={project?.contribution || ""} rows={3} />
+      </label>}
       <label>
         Tech stack
         <input name="tech_stack" defaultValue={techStack} placeholder="React, Django, PostgreSQL" />
@@ -109,10 +115,11 @@ export default async function AdminPage({ searchParams }) {
 
   if (!process.env.ADMIN_PASSWORD) redirect("/admin");
 
-  const [projects, cv, cvFiles] = await Promise.all([
+  const [projects, cv, cvFiles, achievements] = await Promise.all([
     getProjects({ includeHidden: true, noCache: true }),
     getLatestCv({ noCache: true }),
     getAdminCvFiles({ noCache: true }),
+    getAchievements({ includeHidden: true }),
   ]);
   const canWrite = hasAdminSupabaseConfig();
   const configStatus = getSupabaseConfigStatus();
@@ -209,6 +216,40 @@ export default async function AdminPage({ searchParams }) {
         </div>
       </section>
 
+      <section className="admin-panel" id="achievements">
+        <h2>Achievements</h2>
+        {params?.achievementError && <p className="admin-alert">{params.achievementError}</p>}
+        {params?.achievementSaved && <p className="admin-success">Achievement saved.</p>}
+        {achievements ? [...achievements, {}].map(item =>
+          <details key={item.id || "new"} className="admin-project-card">
+            <summary>{item.title || "Add achievement"} {item.is_visible === false && "(hidden)"}</summary>
+            <form action={saveAchievementAction} className="admin-form">
+              <input type="hidden" name="id" value={item.id || ""} />
+              <div className="admin-grid-two">
+                {Object.entries({title:"Title",event_dates:"Dates",venue:"Venue",result:"Team result"}).map(([key,label]) =>
+                  <label key={key}>{label}<input name={key} defaultValue={item[key]} required /></label>
+                )}
+              </div>
+              <label>Description<textarea name="description" defaultValue={item.description} required /></label>
+              <label>Related project
+                <select name="project_id" defaultValue={item.project_id || ""}>
+                  <option value="">None</option>
+                  {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
+                </select>
+              </label>
+              <label>Certificate link (optional HTTPS URL)
+                <input type="url" name="certificate_url" pattern="https://.+" defaultValue={item.certificate_url || ""} />
+              </label>
+              <div className="admin-row">
+                <label>Order<input type="number" name="display_order" defaultValue={item.display_order || 0} /></label>
+                <label className="admin-checkbox"><input type="checkbox" name="is_visible" defaultChecked={item.is_visible ?? true} /> Show on site</label>
+              </div>
+              <button className="btn-rounded" disabled={!canWrite}>Save achievement</button>
+            </form>
+          </details>
+        ) : <p>Check Supabase configuration and apply supabase/portfolio-v2.sql to manage achievements and project contributions.</p>}
+      </section>
+
       <section className="admin-panel">
         <div className="heading">
           <h3>Projects</h3>
@@ -223,7 +264,7 @@ export default async function AdminPage({ searchParams }) {
         {params?.projectError ? (
           <p className="admin-alert">Project action failed: {params.projectError}</p>
         ) : null}
-        <ProjectForm canWrite={canWrite} />
+        <ProjectForm upgraded={!!achievements} canWrite={canWrite} />
       </section>
 
       <section className="admin-panel">
@@ -234,7 +275,7 @@ export default async function AdminPage({ searchParams }) {
         <div className="admin-project-list">
           {projects.map((project) => (
             <article className="admin-project-card" key={project.id || project.title}>
-              <ProjectForm project={project} canWrite={canWrite} />
+              <ProjectForm upgraded={!!achievements} project={project} canWrite={canWrite} />
               {project.id ? (
                 <form action={deleteProjectAction}>
                   <input type="hidden" name="id" value={project.id} />

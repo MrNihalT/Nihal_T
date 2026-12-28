@@ -75,3 +75,20 @@ Useful official docs:
 - [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
 - [Supabase Storage Buckets](https://supabase.com/docs/guides/storage/buckets)
 - [Supabase JavaScript Storage upload](https://supabase.com/docs/reference/javascript/storage-from-upload)
+
+## Upgrade for the six portfolio designs
+
+For an existing installation with `projects` and `cv_files`, run **only**
+[portfolio-v2.sql](./supabase/portfolio-v2.sql) in the Supabase SQL Editor.
+For a new installation, run it after `setup.sql`. The upgrade adds the optional
+`projects.contribution` field and the `achievements` table. It inserts missing
+OpsPilot, RegretMap, Layover 2026 and Gateways 2026 rows by title. Rerunning
+preserves existing edits and visibility. It does not modify CV records or storage.
+
+Use /admin to edit contributions, link achievements to projects, set display order,
+add a public HTTPS certificate URL or hide an entry. Only publish your own certificates.
+The public project list respects is_featured. Hiding a project also removes its
+link from the related achievement. Hide that achievement separately if needed.
+
+Without Supabase, the preview uses lib/fallbackData.js. With the old schema,
+the two team projects supplement the existing list until the upgrade runs.

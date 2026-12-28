@@ -1,0 +1,240 @@
+.admin-shell {
+  --primary-color: #161b1e;
+  --primary-color-alt: #30393c;
+  --secondary-color: #ebeaef;
+  --secondary-color-alt: #cfcfcf;
+  --tertiary-color: #1ce480;
+  --dark-color: #111;
+  --font-mono: monospace;
+}
+.admin-shell a,
+.admin-shell .header__overline {
+  color: var(--tertiary-color);
+}
+.admin-shell button,
+.admin-shell select {
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  border: 1px solid;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+}
+.admin-shell button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.admin-shell summary {
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.admin-shell details {
+  margin-bottom: 1.5rem;
+}
+.admin-shell {
+  width: min(92%, 72rem);
+  margin-inline: auto;
+  padding-block: 3rem;
+}
+
+.admin-shell--center {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-header h1,
+.admin-panel h1 {
+  margin: 0;
+  color: var(--secondary-color);
+}
+
+.admin-panel {
+  background: var(--dark-color);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-panel--narrow {
+  width: min(100%, 26rem);
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  border: 1px solid var(--primary-color-alt);
+  border-radius: 6px;
+  padding: 0.75rem 0.85rem;
+  background: var(--primary-color);
+  color: var(--secondary-color);
+  font: inherit;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  outline: 2px solid var(--tertiary-color);
+  outline-offset: 2px;
+}
+
+.admin-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.admin-row > label:first-child {
+  max-width: 9rem;
+}
+
+.admin-checkbox {
+  display: flex !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.admin-checkbox input {
+  width: auto;
+}
+
+.admin-project-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-project-card {
+  border-top: 1px solid var(--primary-color-alt);
+  padding-top: 1rem;
+}
+
+.admin-cv-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-cv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--primary-color-alt);
+  padding-top: 1rem;
+}
+
+.admin-cv-item h3,
+.admin-cv-item p {
+  margin: 0;
+}
+
+.admin-cv-item h3 {
+  color: var(--secondary-color);
+  font-size: 1rem;
+}
+
+.admin-cv-item p {
+  color: var(--secondary-color-alt);
+  font-size: 0.9rem;
+}
+
+.admin-cv-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.admin-cv-actions button,
+.admin-cv-actions .admin-danger {
+  margin: 0;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.85rem;
+}
+
+.admin-pill {
+  display: inline-block;
+  margin-top: 0.4rem;
+  border: 1px solid var(--tertiary-color);
+  border-radius: 999px;
+  color: var(--tertiary-color);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.55rem;
+}
+
+.admin-danger {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+  margin-top: 1rem;
+}
+
+.admin-danger:hover {
+  background: #ff6b6b;
+  color: var(--primary-color);
+}
+
+.admin-alert {
+  border-left: 4px solid var(--tertiary-color);
+  background: rgba(28, 228, 128, 0.08);
+  padding: 0.85rem 1rem;
+  color: var(--secondary-color);
+}
+
+.admin-success {
+  border-left: 4px solid var(--tertiary-color);
+  background: rgba(28, 228, 128, 0.14);
+  padding: 0.85rem 1rem;
+  color: var(--secondary-color);
+}
+
+@media screen and (max-width: 720px) {
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-panel {
+    padding: 1rem;
+  }
+
+  .admin-cv-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-cv-actions {
+    justify-content: flex-start;
+  }
+}
