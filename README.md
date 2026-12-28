@@ -10,7 +10,7 @@ See [Supabase setup](SUPABASE_SETUP.md) for configuration and admin instructions
 
 ## Portfolio views
 
-The original six designs, design engine, variation presets, and styles in
+The original designs, design engine, variation presets, and styles in
 [`lib/template`](lib/template) and [`public/portfolio`](public/portfolio)
 are adapted from [Shamil TP’s portfolio at 99c847b](https://github.com/shamil-tp/portfolio./tree/99c847b).
 That revision has no license file. Confirm permission with Shamil before publishing.
@@ -18,18 +18,18 @@ The Next.js app supplies [Nihal’s content](lib/content.js), reads Supabase on
 the server, and uses local fonts and custom contact cards.
 
 A fresh session starts on the blue Blueprint layout (variation 19). Open the design name in the dock to choose a view or click “Surprise me”.
-The seven IDs are `brutalist`, `depth`, `os`, `editorial`, `terminal`, `blueprint` and `index`. Internal navigation keeps the current look in the same tab.
+The six IDs are `brutalist`, `os`, `editorial`, `terminal`, `blueprint` and `index`. Internal navigation keeps the current look in the same tab.
 Reloading the homepage picks a different design unless the URL selects one.
 
 - `/?design=blueprint&variation=19#projects` opens the horizontal cyanotype schematic.
   Select a project to highlight the technologies it shares with other projects.
-  On small screens the schematic uses two columns, followed by the full project schedule.
+  On small screens the schematic uses two columns, followed by the project schedule. At widths up to 760px, lists start with three projects and can expand in place.
 - `/?design=blueprint&variation=1` opens the vertical schematic on desktop.
 - `/?design=terminal` opens a macOS-style window with a simulated zsh prompt.
   Try `help`, `ls projects` or `open regretmap`. Use ⌘K or Ctrl+L to clear the session.
-  Depth, Terminal and Project Index keep a fixed palette. The other four designs vary with the seed.
+  Desktop OS, Terminal and Project Index keep a fixed palette. The other three designs vary with the seed.
 - `/?design=index` opens the mobile-first Project Index with hackathon and open-source filters.
-- `/?design=depth` displays up to twelve project landmarks in the 3D scene.
+- `/?design=os` opens a Mac-inspired desktop with a menu bar and app dock.
 
 Share project pages at `/projects/opspilot` or `/projects/regretmap`.
 Project URLs are derived from titles. The earlier `/?project=opspilot` links

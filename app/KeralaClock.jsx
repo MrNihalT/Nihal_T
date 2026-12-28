@@ -26,8 +26,8 @@ export default function KeralaClock() {
   }, []);
   return (
     <time className="nt-clock" dateTime={time || undefined} title="Kerala, India · UTC+05:30">
-      <span>Kerala · </span>
-      {time || "--:--"} IST
+      <span>Kerala, India</span>
+      <span>{time || "--:--"} IST</span>
     </time>
   );
 }

@@ -562,20 +562,6 @@ html:not(.js) .design-dock {
     border-color: #3b4252;
 }
 
-[data-design="depth"] .card-3d__face {
-    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
-}
-[data-design="depth"] .card-3d-btn,
-[data-design="depth"] .card-3d-chip {
-    background: rgba(255, 255, 255, 0.1);
-    color: #f0f0f0;
-    border-color: rgba(255, 255, 255, 0.15);
-}
-[data-design="depth"] .card-3d-indicator {
-    background: rgba(255, 255, 255, 0.08);
-    color: #f0f0f0;
-}
-
 @media (max-width: 600px) {
     .card-3d-section {
         margin: 1.75rem auto 1rem;

@@ -1,4 +1,5 @@
 import "./globals.css";
+import { linkedInUrl } from "../lib/profile";
 export const metadata = {
   metadataBase: new URL("https://nihalt.in"),
   applicationName: "Nihal T Portfolio",
@@ -42,7 +43,8 @@ export const metadata = {
     google: "google-site-verification=bAuy1TxVc6-XqmCkwC8d2OVOeDMOr7VDkt1B6aqjewg",
   },
   icons: {
-    icon: "/nihal.svg",
+    icon: { url: "/taj.jpg", type: "image/jpeg", sizes: "1280x1280" },
+    shortcut: "/taj.jpg",
     apple: "/taj.jpg",
   },
 };
@@ -68,7 +70,7 @@ export default function RootLayout({ children }) {
     },
     sameAs: [
       "https://github.com/MrNihalT",
-      "https://www.linkedin.com/in/mrnihalt",
+      linkedInUrl,
       "https://twitter.com/_nihaal_t",
       "https://www.instagram.com/_nihaal_t",
     ],
