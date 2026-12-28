@@ -1,3 +1,5 @@
+import FolderTree from "../FolderTree";
+import { githubRepo } from "../../../lib/githubTree.mjs";
 import DesktopFrame from "../DesktopFrame";
 import { freelanceShowcase, githubCard } from "../../../lib/template/render-helpers";
 
@@ -159,13 +161,6 @@ function StudyDetails({ study }) {
 function StudyArchitecture({ study }) {
   return (
     <>
-      <StudySection heading="Folder Structure">
-        <div className="code-block" tabIndex={0} role="region" aria-label="Folder structure">
-          <pre>
-            <code>{study.folders}</code>
-          </pre>
-        </div>
-      </StudySection>
       {Boolean(study.architectureIntro || study.architecture.length || study.decisions.length) && (
         <StudySection heading="System Architecture">
           <p>{study.architectureIntro}</p>
@@ -279,7 +274,8 @@ function StudySidebar({ study }) {
 function CaseStudy({ p, content }) {
   const event = content.achievements.find((a) => a.project === p.slug);
   const study = p.study;
-  const github = p.source?.startsWith("https://github.com/") ? p.source.replace(/\/$/, "") : null;
+  const repo = githubRepo(p.source);
+  const github = repo ? "https://github.com/" + repo : null;
   return (
     <>
       <div className="main-column">
@@ -374,6 +370,7 @@ function CaseStudy({ p, content }) {
             )}
           </StudySection>
         )}
+        <FolderTree project={p} Section={StudySection} />
         {study && <StudyArchitecture study={study} />}
         <Contributors people={p.contributors} intro={study?.teamIntro} />
       </div>

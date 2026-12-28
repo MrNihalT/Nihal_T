@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useTransition } from "react";
+import { githubRepo } from "../../lib/githubTree.mjs";
 import { useRouter } from "next/navigation";
 import { saveContent, deleteItem } from "./actions";
 import {
@@ -153,12 +154,13 @@ export default function Editor({ kind, initial, projects }) {
       (project && initial
         ? {
             ...initial,
+            autoFolders: initial.case_study?.autoFolders !== false,
             team: initial.case_study?.team ?? [],
             case_study: initial.case_study?.subtitle ? initial.case_study : null,
           }
         : initial) || {
         ...emptyRecord(fields),
-        ...(project ? { icon: "code-square", category: "Full Stack", team: [] } : {}),
+        ...(project ? { icon: "code-square", category: "Full Stack", team: [], autoFolders: true } : {}),
       },
   );
   const [dirty, setDirty] = useState(false);
@@ -208,6 +210,23 @@ export default function Editor({ kind, initial, projects }) {
         <Fields fields={fields} value={value} onChange={edit} projects={projects} />
         {project && (
           <div className="study">
+            <label className="toggle">
+              <input
+                type="checkbox"
+                checked={value.autoFolders}
+                onChange={(e) => edit({ ...value, autoFolders: e.target.checked })}
+              />
+              Automatically show folders from GitHub
+            </label>
+            <p>
+              {value.autoFolders
+                ? githubRepo(value.source_url)
+                  ? "The case study checks " +
+                    githubRepo(value.source_url) +
+                    " for updates hourly. A saved manual tree is used if GitHub is unavailable."
+                  : "Enter a public GitHub repository URL in Source code to enable automatic folders."
+                : "Only a manual folder tree from the detailed case study will be shown."}
+            </p>
             <Fields
               fields={contributorFields}
               value={{ team: value.team }}

@@ -1272,3 +1272,21 @@ code,
 /* Other designs and the HTML fallback use the document directly. */
 .finder, .finder-frame, .finder-page { display: contents; }
 .finder-ui { display: none; }
+
+.repo-caption {
+ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem;
+ font-size:.88rem; color:var(--cs-muted); overflow-wrap:anywhere;
+}
+.repo-caption a {color:var(--cs-accent)}
+.repo-tree {max-height:min(56vh,32rem);padding:1rem;overflow:auto}
+.repo-tree ul {list-style:none; margin:0; padding:0}
+.repo-tree ul ul {margin-inline-start:.9em; padding-inline-start:1.2em; border-inline-start:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.repo-tree :is(summary,li>span){display:flex;gap:.55em;align-items:center;padding:.25em .4em;white-space:nowrap;min-width:max-content}
+.repo-tree summary{cursor:pointer;list-style:none}
+.repo-tree summary:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.repo-tree summary::-webkit-details-marker{display:none}
+.repo-tree :is(summary,li>span)::before{content:"";width:.9em;flex:none}
+.repo-tree summary::before{content:"▸"}
+.repo-tree details[open]>summary::before{content:"▾"}
+.repo-tree i{opacity:.8}
+@media(pointer:coarse){.repo-tree summary{min-height:42px}}

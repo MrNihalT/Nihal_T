@@ -42,7 +42,7 @@ export async function saveContent(kind, id, input) {
       const project = kind === "projects";
       const row = validate(project ? projectFields : achievementFields, input);
       if (project) {
-        row.case_study = projectDetails(input.case_study, input.team);
+        row.case_study = projectDetails(input.case_study, input.team, input.autoFolders);
         row.demo_url ||= null;
         row.source_url ||= null;
         row.contribution ||= null;

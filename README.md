@@ -36,6 +36,12 @@ visitor’s email app, and the visitor sends it from there.
 - Edit the site at `/admin`. Both team projects have a detailed case study in the project editor. The local defaults in [siteDefaults.js](lib/siteDefaults.js) and [caseStudies.js](lib/caseStudies.js) support disconnected previews.
 - Run `node --test scripts/*.test.mjs` to check the calendar, editor, case studies and contact cards.
 
+## GitHub folder structure
+
+For a project with a public GitHub repository, enter the repository root in **Source code**. The case study shows expandable folders and selected entry files from the default branch. The server requests [GitHub tree metadata](https://docs.github.com/en/rest/git/trees#get-a-tree) on demand with one-hour revalidation. No token, webhook or SQL migration is needed. Large trees are limited to six levels and 180 entries. Build output and dependency folders are omitted.
+
+To use a handwritten outline, turn off **Automatically show folders from GitHub** under Projects. The saved manual tree is also the fallback for unavailable repositories. Without a saved tree, the page links to the repository.
+
 ## Project credits
 
 Each project can list contributors, responsibilities and profile links. Edit these under **Projects → Contributors**. The detailed case studies for [OpsPilot](https://nihalt.in/projects/opspilot) and [RegretMap](https://nihalt.in/projects/regretmap) include team credits and my individual commits.
