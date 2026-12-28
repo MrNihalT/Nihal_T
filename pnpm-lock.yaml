@@ -8,7 +8,16 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/archivo':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/bodoni-moda':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/chivo-mono':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/fira-code':
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource-variable/hanken-grotesk':
@@ -20,18 +29,21 @@ importers:
       '@fontsource-variable/sora':
         specifier: ^6.0.1
         version: 6.0.1
-      '@fontsource/archivo-black':
-        specifier: ^6.0.0
-        version: 6.0.0
       '@fontsource/ibm-plex-mono':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource/ibm-plex-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/silkscreen':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@supabase/supabase-js':
         specifier: ^2.110.8
         version: 2.110.8
-      lucide-react:
-        specifier: ^1.96.0
-        version: 1.96.0(react@19.2.8)
+      bootstrap-icons:
+        specifier: 1.11.3
+        version: 1.11.3
       next:
         specifier: 16.2.11
         version: 16.2.11(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -42,16 +54,25 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
       three:
-        specifier: ^0.188.0
-        version: 0.188.0
+        specifier: 0.160.0
+        version: 0.160.0
 
 packages:
 
   '@emnapi/runtime@1.11.2':
     resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
 
+  '@fontsource-variable/archivo@6.0.1':
+    resolution: {integrity: sha512-e28Wt+ngitAEXLJ71rhouPdTuZx9NPD7rN8jOwEk4Y5ptb7dkXnnK6jsU3tGoN8HcGiFSBiSwPtW4UL7CQHyXw==}
+
   '@fontsource-variable/bodoni-moda@6.0.0':
     resolution: {integrity: sha512-GZzd3eTezwHWBPZ5xxlEkTIi/hZF3cyViyf0L3xvhLcBWg6PzLu30gtuUPUMMOIR2hxuMIB0BMUBcNyn5ZeMMw==}
+
+  '@fontsource-variable/chivo-mono@6.0.1':
+    resolution: {integrity: sha512-2imG2tiu7TZSMMFaHOyKA6VI02/g2v6eTV0qR/W3dNyuQH5pWwDLsYzXHNmY5ojhGTwB6UpIx7IpTXbmXIpdew==}
+
+  '@fontsource-variable/fira-code@6.0.0':
+    resolution: {integrity: sha512-6yS7zdMQs6fr6b9WijMYj0nm2c0T9diKzkVU+7L2xfdfcqHp31IE2tnjU2Tqu1fK84WUYFs9xDQ/tTWH//tKsA==}
 
   '@fontsource-variable/hanken-grotesk@6.0.1':
     resolution: {integrity: sha512-UEqBEkKoF7NM4wkTRtBJYsZAXkqSqa38mwwrQ0dY69eccSXn4m52SxEp7fPezRdn1u93+sv7DgLQHWBJQClyEg==}
@@ -62,11 +83,14 @@ packages:
   '@fontsource-variable/sora@6.0.1':
     resolution: {integrity: sha512-2lR01TEB80A3p6GrdMnoKtjLsKVXVmaZgHQOK6ARSz0o7HJ+IWPdOIwbgRO+X+LP1508+PIUVCoa4oqBqkYOpw==}
 
-  '@fontsource/archivo-black@6.0.0':
-    resolution: {integrity: sha512-cdJsNTgvP6RExNDE3mAhrbZ4sGH6a4ohMViL/AOSGJZdeph7xAAyjRkNthtAR2NRvAhhxnPDa8Mv9hJZe6UxTA==}
-
   '@fontsource/ibm-plex-mono@6.0.1':
     resolution: {integrity: sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w==}
+
+  '@fontsource/ibm-plex-sans@6.0.1':
+    resolution: {integrity: sha512-wTPzf1m8ZlElMjLSAC3MC7pG/uc08PmPVh7GOzvPD7JnzCbquYXCs+UBBN5eFHd603awNg5doO+W9ketYUh6pQ==}
+
+  '@fontsource/silkscreen@6.0.0':
+    resolution: {integrity: sha512-fws7yriA99hSPJNU//biJsMDw0gWwgkQnJeVJYA1fXYydbANMpDV6sEPtTeOKkxIYHLmGGC9xxyYN2eBARZDoA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -311,6 +335,9 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  bootstrap-icons@1.11.3:
+    resolution: {integrity: sha512-+3lpHrCw/it2/7lBL15VR0HEumaBss0+f/Lb6ZvHISn1mlK83jjFpooTLsMWbIjJMDjDjOExMsTxnXSIT4k4ww==}
+
   caniuse-lite@1.0.30001806:
     resolution: {integrity: sha512-72Cuvd95zbSYPKq6Fhg8eDJRlzgWDf7/mtoZv6Qe/DYNCEBdNxoA3+rZAU2ZhGCpZlns3EssFavaZomckT5Uuw==}
 
@@ -324,15 +351,6 @@ packages:
   iceberg-js@0.8.1:
     resolution: {integrity: sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA==}
     engines: {node: '>=20.0.0'}
-
-  lucide-react@1.96.0:
-    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
 
   nanoid@3.3.16:
     resolution: {integrity: sha512-bzlKTyNJ7+LdGIIwy8ijFpIqEQIvafahV7eYykJ8Cvh42EdJeODoJ6gUJXpQJvej1BddH8OqTXZNE/KfbWAu8Q==}
@@ -405,8 +423,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  three@0.188.0:
-    resolution: {integrity: sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==}
+  three@0.160.0:
+    resolution: {integrity: sha512-DLU8lc0zNIPkM7rH5/e1Ks1Z8tWCGRq6g8mPowdDJpw1CFBJMU7UoJjC6PefXW7z//SSl0b2+GCw14LB+uDhng==}
 
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
@@ -418,7 +436,13 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@fontsource-variable/archivo@6.0.1': {}
+
   '@fontsource-variable/bodoni-moda@6.0.0': {}
+
+  '@fontsource-variable/chivo-mono@6.0.1': {}
+
+  '@fontsource-variable/fira-code@6.0.0': {}
 
   '@fontsource-variable/hanken-grotesk@6.0.1': {}
 
@@ -426,9 +450,11 @@ snapshots:
 
   '@fontsource-variable/sora@6.0.1': {}
 
-  '@fontsource/archivo-black@6.0.0': {}
-
   '@fontsource/ibm-plex-mono@6.0.1': {}
+
+  '@fontsource/ibm-plex-sans@6.0.1': {}
+
+  '@fontsource/silkscreen@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true
@@ -591,6 +617,8 @@ snapshots:
 
   baseline-browser-mapping@2.11.1: {}
 
+  bootstrap-icons@1.11.3: {}
+
   caniuse-lite@1.0.30001806: {}
 
   client-only@0.0.1: {}
@@ -599,10 +627,6 @@ snapshots:
     optional: true
 
   iceberg-js@0.8.1: {}
-
-  lucide-react@1.96.0(react@19.2.8):
-    dependencies:
-      react: 19.2.8
 
   nanoid@3.3.16: {}
 
@@ -689,6 +713,6 @@ snapshots:
       client-only: 0.0.1
       react: 19.2.8
 
-  three@0.188.0: {}
+  three@0.160.0: {}
 
   tslib@2.8.1: {}

@@ -238,3 +238,17 @@
     justify-content: flex-start;
   }
 }
+body:has(.admin-shell) {
+  background: #10161c;
+  color: #eee;
+  font:
+    17px/1.55 "Hanken Grotesk Variable",
+    sans-serif;
+}
+.admin-shell button {
+  cursor: pointer;
+}
+.admin-shell p,
+.admin-shell h2 {
+  margin-block: 1rem;
+}

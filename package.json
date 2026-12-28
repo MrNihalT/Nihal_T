@@ -10,17 +10,21 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource-variable/chivo-mono": "^6.0.1",
+    "@fontsource-variable/fira-code": "^6.0.0",
     "@fontsource-variable/hanken-grotesk": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.1",
     "@fontsource-variable/sora": "^6.0.1",
-    "@fontsource/archivo-black": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@fontsource/silkscreen": "^6.0.0",
     "@supabase/supabase-js": "^2.110.8",
-    "lucide-react": "^1.96.0",
+    "bootstrap-icons": "1.11.3",
     "next": "16.2.11",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "three": "^0.188.0"
+    "three": "0.160.0"
   }
 }

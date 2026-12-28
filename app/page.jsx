@@ -1,42 +1,41 @@
-import { getAchievements, getLatestCv, getProjects } from "../lib/portfolio";
-import Portfolio from "./Portfolio";
+import { redirect } from "next/navigation";
+import { getContent } from "../lib/content";
+import { baselineHTML } from "../lib/template/baseline";
+import * as helpers from "../lib/template/render-helpers";
+import DesignShell from "./DesignShell";
 
 export default async function Home({ searchParams }) {
-  const [projects, achievements, cv, params] = await Promise.all([
-    getProjects(),
-    getAchievements(),
-    getLatestCv(),
-    searchParams,
-  ]);
+  const [content, params] = await Promise.all([getContent(), searchParams]);
+  const selected = content.projects.find((p) => p.slug === params.project);
+  if (selected) {
+    const search = new URLSearchParams();
+    for (const key of ["design", "variation"])
+      if (typeof params[key] === "string") search.set(key, params[key]);
+    redirect(selected.caseStudy + (search.size ? "?" + search : ""));
+  }
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: projects.map((project, index) => ({
+    itemListElement: content.projects.map((project, i) => ({
       "@type": "ListItem",
-      position: index + 1,
+      position: i + 1,
       item: {
         "@type": "SoftwareSourceCode",
-        name: project.title,
-        description: project.description.split("\n")[0],
-        url: project.demo_url || project.source_url || "https://nihalt.in/",
-        codeRepository: project.source_url || undefined,
-        keywords: project.tech_stack.join(", "),
+        name: project.name,
+        description: project.summary,
+        url: "https://nihalt.in" + project.caseStudy,
+        codeRepository: project.source || undefined,
+        keywords: project.stack.join(", "),
       },
     })),
   };
   return (
-    <>
+    <DesignShell content={content}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
-      <Portfolio
-        projects={projects}
-        achievements={achievements}
-        cv={cv}
-        initialDesign={params.design}
-        initialProject={params.project}
-      />
-    </>
+      <div id="app" dangerouslySetInnerHTML={{ __html: baselineHTML(content, helpers) }} />
+    </DesignShell>
   );
 }

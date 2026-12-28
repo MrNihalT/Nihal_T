@@ -1,0 +1,609 @@
+/*
+ * base.css — reset, accessibility utilities, the design dock, the loading
+ * state and the static (no-JS) fallback. Loaded before any design.
+ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.55;
+    background: #fafaf8;
+    color: #141414;
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+    margin: 0;
+}
+
+/* :where() keeps this reset at zero specificity so design classes win. */
+:where(ul[class], ol[class], nav ul) {
+    list-style: none;
+    padding: 0;
+}
+
+img,
+svg,
+picture {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 3px;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: currentColor;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 0.75rem 1rem;
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus-visible {
+    transform: none;
+}
+
+/* ---------- Loading: hide #app until the chosen design has rendered ---------- */
+
+#app {
+    transition: opacity 320ms var(--ease-out);
+}
+
+.is-design-loading #app,
+.is-design-loading .design-dock,
+.is-design-loading[data-page='case'] body > :not(.skip-link) {
+    visibility: hidden;
+    opacity: 0;
+}
+
+[data-page='case'] body > * {
+    transition: opacity 320ms var(--ease-out);
+}
+
+/* Design or variation swaps: the page colour eases across while content fades
+   (not on first paint, which is already hidden by the loading state). */
+html:not(.is-design-loading) body {
+    transition: background-color 360ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.is-design-loading) body {
+        transition: none;
+    }
+}
+
+/* ---------- Scroll reveal mechanics (see revealOnScroll in interactions.js) ---------- */
+
+.reveal-armed [data-reveal] {
+    transition:
+        opacity var(--reveal-dur, var(--dur-reveal)) var(--ease-out),
+        transform var(--reveal-dur, var(--dur-reveal)) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.reveal-armed [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: var(--reveal-from, translate3d(0, 16px, 0));
+}
+
+/* ---------- Design dock: current design + "Surprise me" ---------- */
+
+/* Without JavaScript the dock can't switch anything, so it isn't shown. */
+html:not(.js) .design-dock {
+    display: none;
+}
+
+.design-dock {
+    position: fixed;
+    z-index: 1500;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(var(--dock-bottom, 16px) + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 4px 4px 4px 14px;
+    background: var(--dock-bg, #141414);
+    color: var(--dock-fg, #fafaf8);
+    border: var(--dock-border, 0);
+    border-radius: var(--dock-radius, 999px);
+    box-shadow: var(--dock-shadow, 0 10px 30px rgb(0 0 0 / 0.2));
+    font-family: var(--dock-font, system-ui, sans-serif);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+}
+
+.design-dock__label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    white-space: nowrap;
+}
+
+.design-dock__kicker,
+.design-dock__index {
+    opacity: 0.7;
+}
+
+.design-dock__name {
+    font-weight: 600;
+}
+
+.design-dock__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: var(--dock-btn-border, 0);
+    border-radius: var(--dock-btn-radius, 999px);
+    background: var(--dock-accent, #fafaf8);
+    color: var(--dock-accent-fg, #141414);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform var(--dur-press) var(--ease-out);
+}
+
+.design-dock__button:active {
+    transform: scale(var(--press-scale));
+}
+
+.design-dock__button[aria-busy='true'] {
+    cursor: progress;
+}
+
+.design-dock__button[aria-busy='true'] .icon {
+    animation: dock-spin 600ms linear infinite;
+}
+
+@keyframes dock-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 420px) {
+    .design-dock__kicker,
+    .design-dock__index {
+        display: none;
+    }
+}
+
+/* ---------- Static fallback (no JavaScript, or every design failed) ---------- */
+
+.baseline {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem var(--dock-clearance);
+}
+
+.baseline__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.baseline__header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.baseline h1 {
+    font-size: clamp(2.25rem, 8vw, 3.5rem);
+    line-height: 1.05;
+    margin: 2.5rem 0 0.75rem;
+}
+
+.baseline h2 {
+    font-size: 1.25rem;
+    margin: 2.5rem 0 0.75rem;
+}
+
+.baseline p + p {
+    margin-top: 0.75rem;
+}
+
+.baseline li + li {
+    margin-top: 0.4rem;
+}
+
+/* ---------- Reduced motion: keep opacity, drop movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-armed [data-reveal] {
+        transition: opacity 200ms ease;
+        transition-delay: 0ms;
+    }
+
+    .reveal-armed [data-reveal]:not(.is-in) {
+        transform: none;
+    }
+
+    .design-dock__button[aria-busy='true'] .icon {
+        animation: none;
+    }
+}
+
+/* ---------- 3D Flippable Contact Card ---------- */
+
+.card-3d-section {
+    width: 100%;
+    max-width: 620px;
+    margin: 2rem auto 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.card-3d-scene {
+    width: 100%;
+    perspective: 1400px;
+    -webkit-perspective: 1400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem 0 1rem;
+}
+
+.card-3d {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 700 / 420;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1);
+    cursor: pointer;
+    border-radius: 20px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    outline: none;
+}
+
+.card-3d:focus-visible {
+    outline: var(--focus-width, 3px) solid var(--focus, #18141e);
+    outline-offset: 8px;
+}
+
+.card-3d__face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    background: #18181f;
+    box-shadow:
+        0 18px 45px -12px rgba(0, 0, 0, 0.38),
+        0 4px 16px -4px rgba(0, 0, 0, 0.22),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    transition: box-shadow 0.3s ease;
+}
+
+.card-3d:hover .card-3d__face {
+    box-shadow:
+        0 24px 55px -12px rgba(0, 0, 0, 0.45),
+        0 6px 20px -4px rgba(0, 0, 0, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+}
+
+.card-3d__face--front {
+    transform: rotateY(0deg);
+}
+
+.card-3d__face--back {
+    transform: rotateY(180deg);
+}
+
+.card-3d__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card-3d__glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.22) 0%, transparent 65%);
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: overlay;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.card-3d:hover .card-3d__glare {
+    opacity: 1;
+}
+
+/* Controls Toolbar */
+.card-3d-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.card-3d-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #141414;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-3d-btn:hover {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.card-3d-btn:active {
+    transform: scale(0.97);
+}
+
+.card-3d-kbd {
+    display: inline-block;
+    padding: 0.1em 0.45em;
+    font-size: 0.75rem;
+    font-family: inherit;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    color: inherit;
+}
+
+.card-3d-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    color: currentColor;
+    letter-spacing: 0.01em;
+}
+
+.card-3d-indicator__sep {
+    opacity: 0.4;
+}
+
+.card-3d-indicator__side {
+    text-transform: uppercase;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+}
+
+/* Hint */
+.card-3d-hint {
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    opacity: 0.65;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.card-3d-hint kbd {
+    font-size: 0.78rem;
+    padding: 0.05em 0.35em;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.07);
+}
+
+/* Quick Action Links */
+.card-3d-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    width: 100%;
+}
+
+.card-3d-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.65);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card-3d-chip:hover {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.28);
+    transform: translateY(-1px);
+}
+
+.card-3d-chip--primary {
+    font-weight: 600;
+}
+
+/* Design-specific adaptations */
+[data-design="brutalist"] .card-3d__face {
+    border-radius: 0;
+    border: 3px solid #000;
+    box-shadow: 8px 8px 0 #000;
+}
+[data-design="brutalist"] .card-3d {
+    border-radius: 0;
+}
+[data-design="brutalist"] .card-3d-btn {
+    border-radius: 0;
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    background: var(--br-yellow, #fff200);
+    color: #000;
+}
+[data-design="brutalist"] .card-3d-chip {
+    border-radius: 0;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0 #000;
+}
+
+[data-design="blueprint"] .card-3d__face {
+    border: 1.5px solid var(--bp-blue, #0d3b66);
+    box-shadow: 0 12px 30px rgba(13, 59, 102, 0.18);
+}
+[data-design="blueprint"] .card-3d-btn,
+[data-design="blueprint"] .card-3d-indicator {
+    font-family: var(--bp-mono, 'Chivo Mono', monospace);
+    border-radius: 4px;
+}
+
+[data-design="terminal"] .card-3d-btn,
+[data-design="terminal"] .card-3d-indicator {
+    font-family: 'Fira Code', monospace;
+    background: #1e222b;
+    color: #e5e9f0;
+    border-color: #3b4252;
+}
+[data-design="terminal"] .card-3d-chip {
+    background: #1e222b;
+    color: #e5e9f0;
+    border-color: #3b4252;
+}
+
+[data-design="depth"] .card-3d__face {
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+}
+[data-design="depth"] .card-3d-btn,
+[data-design="depth"] .card-3d-chip {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f0f0f0;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+[data-design="depth"] .card-3d-indicator {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f0f0f0;
+}
+
+@media (max-width: 600px) {
+    .card-3d-section {
+        margin: 1.75rem auto 1rem;
+    }
+    .card-3d {
+        border-radius: 14px;
+    }
+    .card-3d__face {
+        border-radius: 14px;
+    }
+    .card-3d-toolbar {
+        gap: 0.5rem;
+    }
+    .card-3d-btn {
+        min-height: 36px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.82rem;
+    }
+    .card-3d-kbd {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-3d {
+        transition: transform 0.25s ease-out;
+    }
+    .card-3d__glare {
+        display: none;
+    }
+}
