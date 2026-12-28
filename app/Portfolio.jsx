@@ -1,8 +1,28 @@
 "use client";
-import { useEffect } from "react";
+import DesignChooser from "./DesignChooser";
+import { registry } from "../lib/template/design-registry";
+import { useEffect, useState } from "react";
 
-export default function Portfolio({ content }) {
+export default function Portfolio({ content, person }) {
+  const [choosing, setChoosing] = useState(false);
+  const [selection, setSelection] = useState("");
+  function choose(id) {
+    const url = new URL(location.href);
+    url.searchParams.set("design", id);
+    history.replaceState(history.state, "", url);
+    setChoosing(false);
+    setSelection(id);
+  }
   useEffect(() => {
+    const forced = new URL(location.href).searchParams.get("design");
+    let stored;
+    try {
+      stored = sessionStorage.getItem("portfolio:lastDesign");
+    } catch {}
+    if (!selection && !registry.designs.some((d) => d.id === forced || d.id === stored)) {
+      setChoosing(true);
+      return;
+    }
     let cancelled = false;
     const lifetime = new AbortController();
     if (!content && document.querySelector(".nt-github")) {
@@ -36,6 +56,6 @@ export default function Portfolio({ content }) {
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("keydown", dismiss);
     };
-  }, [content]);
-  return null;
+  }, [content, selection]);
+  return choosing ? <DesignChooser person={person} choose={choose} /> : null;
 }

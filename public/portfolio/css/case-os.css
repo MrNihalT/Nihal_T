@@ -1,52 +1,710 @@
 :root {
-  --cs-bg: #f5f5f7;
-  --cs-ink: #1d1d20;
-  --cs-muted: #5c5d65;
-  --cs-accent: #0063cc;
-  --cs-line: #00000016;
+  --cs-bg: #f8f9fb;
+  --cs-ink: #23252a;
+  --cs-muted: #646873;
+  --cs-accent: #0763cc;
+  --cs-line: #191f301c;
   --cs-rule: #0002;
-  --cs-nav-bg: #ffffffdf;
-  --cs-nav-h: 50px;
-  --cs-radius: 15px;
-  --cs-panel-shadow: 0 3px 10px #28235308;
-  --cs-chip-radius: 7px;
-  --cs-surface-2: #e8eaf0;
+  --cs-nav-h: 0px;
+  --cs-radius: 13px;
+  --cs-panel-shadow: 0 2px 6px #18253e06;
+  --cs-chip-radius: 6px;
+  --cs-surface-2: #ebeff4;
   --cs-btn-border: 1px solid #0002;
-  --cs-btn-radius: 9px;
+  --cs-btn-radius: 8px;
   --cs-banner-bg: #232443;
   --cs-banner-ink: white;
-  --cs-title-size: clamp(2rem, 5vw, 4rem);
+  --cs-title-size: clamp(1.75rem, 3vw, 2.55rem);
+  --cs-h2-size: clamp(1.25rem, 2vw, 1.55rem);
   --cs-text: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --cs-display: var(--cs-text);
-  --cs-header-ink: white;
-  --cs-header-bg:
-    linear-gradient(90deg, #062658c9, #16304433), url("../assets/green-hill.jpg") center 54% / cover;
+  --cs-pad: clamp(20px, 2.5vw, 40px);
+  --cs-side: minmax(210px, 26%);
+  --cs-gap: clamp(20px, 2.3vw, 36px);
+  --cs-flow: 1.1rem;
+  --cs-panel-pad: 1rem;
+  --dock-bg: #162036e8;
+  --dock-border: 1px solid #ffffff40;
   --dock-radius: 15px;
+  --dock-accent: white;
+  --dock-accent-fg: #151923;
 }
-.navbar {
-  backdrop-filter: blur(20px);
+html,
+body {
+  overflow: hidden;
+}
+body {
+  background: #1552a1 url("../assets/green-hill.jpg") center/cover;
+  font-size: 16px;
+}
+.finder {
+  display: block;
+  height: 100dvh;
+  isolation: isolate;
+  position: relative;
+  --bar: 34px;
+  --rail: clamp(184px, 16vw, 222px);
+  --tool: 54px;
+}
+.finder-page .navbar,
+.finder-page .breadcrumb,
+.finder-page .footer {
+  display: none;
+}
+.finder-ui {
+  font: 500 14px/1.35 var(--cs-text);
+  user-select: none;
+  color: #24262b;
+}
+.finder-ui :is(a, button, summary),
+.minimized .finder-restore {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+}
+.finder-ui .bi {
+  display: inline-flex;
+  flex: none;
+}
+.finder-ui summary {
+  list-style: none;
+}
+.finder-ui summary::-webkit-details-marker {
+  display: none;
+}
+.finder-bar,
+.finder-right,
+.finder-brand {
+  display: flex;
+  align-items: center;
+}
+.finder-bar {
+  height: var(--bar);
+  position: relative;
+  z-index: 20;
+  padding: 0 16px;
+  background: linear-gradient(#f9fbffcf, #e6f0ffbf);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 1px #02153130;
+  color: #0f1c32;
+}
+.finder-bar .finder-brand {
+  font-weight: 700;
+  margin-right: 12px;
+}
+.finder-brand img {
+  border-radius: 50%;
+}
+.finder-right {
+  margin-left: auto;
+  gap: 8px;
+}
+.finder-right .nt-clock {
+  border: 0;
+  padding: 0;
+  margin-left: 12px;
+  font-size: 13px;
+}
+.finder-right .nt-clock span + span {
+  font-weight: 650;
+}
+.finder-bar summary,
+.finder-right > a {
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.finder-ui :is(summary:hover, details[open] > summary),
+.finder-right a:hover,
+.finder-toolbar > button:enabled:hover,
+.finder-folder:hover {
+  background: #161d3510;
+}
+.finder-menu {
+  position: relative;
+}
+.finder-menu[open] {
+  z-index: 11;
+}
+.finder-menu > div {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  min-width: 215px;
+  padding: 5px;
+  background: #fafbfefc;
+  border: 1px solid #22334825;
+  border-radius: 11px;
+  box-shadow:
+    0 14px 38px #111b3230,
+    0 2px 6px #0001;
+  font: 500 14px/1.3 var(--cs-text);
+  max-height: 65dvh;
+  overflow: auto;
+}
+.finder-menu > div :is(button, a),
+.finder-sidebar a {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 6px;
+  gap: 11px;
+  text-align: left;
+}
+.finder-menu > div :is(a, button):is(:hover, :focus-visible) {
+  background: #0877ee;
+  color: white;
+}
+.finder-menu hr {
+  margin: 4px 6px;
+  border: 0;
+  border-top: 1px solid var(--cs-line);
+}
+.finder-shortcuts {
+  display: none;
+}
+.finder-frame {
+  position: absolute;
+  inset: calc(var(--bar) + clamp(12px, 3.3vh, 40px)) 0 82px;
+  margin: auto;
+  width: min(94%, 1410px);
+  display: grid;
+  grid-template-columns: 0 minmax(0, 1fr);
+  grid-template-rows: var(--tool) minmax(0, 1fr) 31px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 62px #0b203d59,
+    0 3px 9px #0002,
+    0 0 0 1px #05163042;
+  background: #eff3f9cc;
+  backdrop-filter: blur(40px) saturate(160%);
+}
+.show-folders .finder-frame {
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+.maximized .finder-frame {
+  inset: var(--bar) 0 0;
+  width: 100%;
+  border-radius: 0;
+}
+.maximized .finder-page {
+  padding-bottom: 72px;
+}
+.finder-toolbar {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 14px;
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(#fffffff5, #f3f4f6f0);
+  border-bottom: 1px solid var(--cs-line);
+  cursor: grab;
+}
+.show-folders .finder-toolbar {
+  background: linear-gradient(
+    to right,
+    transparent calc(var(--rail) - 1px),
+    #0001 calc(var(--rail) - 1px) var(--rail),
+    #f9fafb var(--rail)
+  );
+}
+.finder-toolbar > button,
+.finder-toolbar summary,
+.finder-folder {
+  justify-content: center;
+  color: #54575e;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  border-radius: 7px;
+  flex: none;
+}
+.finder-toolbar > button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.finder-toolbar strong {
+  font-size: 15px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  letter-spacing: -0.025em;
+}
+.finder-line {
+  width: 1px;
+  flex: none;
+  background: #0002;
+  height: 18px;
+  margin: 0 7px;
+}
+.show-folders .finder-line {
+  margin-right: 12px;
+  background: none;
+}
+.finder-lights {
+  display: flex;
+  margin-right: 10px;
+  gap: 0;
+}
+.show-folders .finder-lights {
+  margin-right: calc(var(--rail) - 128px);
+}
+.finder-lights > * {
+  width: 21px;
+  height: 32px;
+  justify-content: center;
+  position: relative;
+  --light: #ff5f57;
+}
+.finder-lights > *:before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.finder-lights > *:nth-child(2) {
+  --light: #ffbd2e;
+}
+.finder-lights > *:nth-child(3) {
+  --light: #28c840;
+}
+.finder-lights i {
+  position: absolute;
+  font-size: 12px;
+  opacity: 0;
+  color: #0009;
+}
+.finder-lights > *:nth-child(3) i {
+  font-size: 8px;
+}
+.finder-lights:hover i,
+.finder-lights :focus-visible i {
+  opacity: 1;
+}
+.finder-toolbar .finder-menu > div {
+  right: 0;
+  left: auto;
+}
+.show-folders .finder-sidebar {
+  display: block;
+}
+.finder-sidebar {
+  grid-column: 1;
+  grid-row: 2/-1;
+  overflow: auto;
+  border-right: 1px solid #0001;
+  padding: 12px 10px;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.finder-sidebar small {
+  display: block;
+  padding: 2px 10px 6px;
+  font-size: 12px;
+  color: #525e6d;
+  font-weight: 650;
+}
+.finder-sidebar a + small {
+  margin-top: 21px;
+}
+.finder-sidebar a {
+  font-size: 14px;
+  padding: 8px 10px;
+  font-weight: 450;
+}
+.finder-sidebar i,
+.finder-path .bi-folder-fill {
+  font-size: 16px;
+  color: #0563c9;
+}
+.finder-sidebar a:hover {
+  background: #0615340d;
+}
+.finder-sidebar [aria-current] {
+  background: #041b3a17;
+  font-weight: 600;
+}
+.finder-page {
+  display: block;
+  grid-column: 2;
+  grid-row: 2;
+  background: white;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.finder-path {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  background: #f7f8fa;
+  border-top: 1px solid var(--cs-line);
+  font-size: 12px;
+  color: #515864;
+}
+.finder-path > i {
+  font-size: 10px;
+  color: #747b86;
+}
+.finder-path span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.finder-path span i {
+  margin-right: 6px;
+}
+.finder-path a:hover {
+  color: #0066d6;
 }
 .project-header,
 .page-header {
-  background: var(--cs-header-bg);
-  color: white;
+  padding-block: clamp(24px, 3vw, 42px);
+  border-bottom: 1px solid var(--cs-line);
+  background: linear-gradient(#fdfdfe, #f7f9fc);
 }
-.header-info p,
-.page-header p {
-  color: white;
+.header-container {
+  align-items: center;
+  gap: 18px;
 }
-.header-icon {
-  background: #ffffff32;
-  backdrop-filter: blur(30px);
-  border-radius: 25%;
-  border: 1px solid #ffffff66;
-}
-.project-card {
-  border-radius: 15px;
-  box-shadow: var(--cs-panel-shadow);
+.header-icon,
+.card-icon {
+  background: linear-gradient(147deg, #40b4fc, #0455cd);
+  color: #fff;
+  font-size: 32px;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1px 2px #ffffffad,
+    0 2px 5px #0f35632b;
+  border-radius: 23%;
+  width: 64px;
+  height: 64px;
 }
 .card-icon {
-  background: #e7f2ff;
-  color: var(--cs-accent);
-  border-radius: 22%;
+  width: 40px;
+  height: 40px;
+  font-size: 21px;
+}
+.project-title,
+.page-title {
+  line-height: 1.08;
+}
+.project-subtitle,
+.page-subtitle {
+  max-width: 68ch;
+  font-size: 1rem;
+  margin-top: 7px;
+}
+.project-card:hover {
+  background: #edf5ff;
+  border-color: #9dc7fd;
+}
+.finder-page .sidebar-widget {
+  background: #f8f9fb;
+}
+.finder-page .info-table {
+  font-size: 0.93rem;
+}
+.finder-page .content-grid {
+  padding-bottom: 40px;
+}
+.finder-page .section-heading {
+  line-height: 1.25;
+}
+.finder-page .nt-extras {
+  padding-bottom: 2rem;
+}
+.minimized .finder-frame {
+  display: none;
+}
+.minimized .finder-restore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 92%;
+  padding: 12px 20px;
+  background: #fffe;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px #0003;
+}
+.minimized .finder-shortcuts {
+  display: grid;
+  position: absolute;
+  top: 60px;
+  left: 22px;
+  gap: 25px;
+}
+.finder-shortcuts a {
+  flex-direction: column;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+.finder-shortcuts i {
+  color: #7edaff;
+  font-size: 46px;
+  filter: drop-shadow(0 2px 3px #0013374d);
+}
+.finder-shortcuts a:not(:first-child) i {
+  color: white;
+}
+@media (min-width: 761px) {
+  .design-dock .nt-clock {
+    display: none;
+  }
+}
+@media (max-width: 1190px) {
+  .finder-page .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar-column {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 900px) {
+  .finder {
+    --bar: 42px;
+    --tool: 50px;
+  }
+  .finder-frame,
+  .show-folders .finder-frame {
+    grid-template-columns: 0 minmax(0, 1fr);
+    width: calc(100% - 24px);
+    inset: 55px 0 calc(70px + env(safe-area-inset-bottom));
+  }
+  .maximized .finder-frame {
+    inset: var(--bar) 0 calc(53px + env(safe-area-inset-bottom));
+    width: 100%;
+  }
+  .maximized .finder-page {
+    padding-bottom: 0;
+  }
+  .finder-toolbar,
+  .show-folders .finder-toolbar {
+    padding: 0 8px;
+    background: #f7f8fa;
+    cursor: default;
+    gap: 0;
+  }
+  .finder-lights,
+  .show-folders .finder-lights {
+    margin-right: 5px;
+  }
+  .finder-sidebar {
+    position: absolute;
+    top: var(--tool);
+    bottom: 0;
+    background: #f5f8fc;
+    width: 222px;
+    z-index: 3;
+    box-shadow: 5px 16px 25px #0002;
+  }
+  .finder-sidebar a,
+  .finder-menu > div :is(button, a) {
+    min-height: 42px;
+  }
+  .finder-sidebar a {
+    font-size: 15px;
+  }
+  .finder-bar {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .finder-bar summary,
+  .finder-right > a {
+    padding: 10px 7px;
+  }
+  .finder-menu > div {
+    max-height: calc(100dvh - 182px);
+  }
+  .finder-menu > div button {
+    font-size: 14px;
+  }
+  .finder-right .nt-clock {
+    margin-left: 4px;
+  }
+  .finder-right .nt-clock span:first-child {
+    display: none;
+  }
+  .finder-lights > * {
+    height: 42px;
+    width: 27px;
+  }
+  .finder-lights > *:before {
+    width: 16px;
+    height: 16px;
+  }
+  .finder-lights i {
+    opacity: 0.75;
+  }
+  .finder-line {
+    display: none;
+  }
+  .finder-bar .finder-brand {
+    margin-right: 3px;
+  }
+}
+@media (max-width: 760px) {
+  .finder-right .nt-clock {
+    display: none;
+  }
+  .finder-bar .finder-menu {
+    position: static;
+  }
+  .finder-bar .finder-menu > div {
+    left: 9px;
+    top: calc(100% + 2px);
+  }
+  .finder-toolbar > button,
+  .finder-toolbar summary {
+    height: 42px;
+    width: 35px;
+  }
+  .finder-toolbar strong {
+    font-size: 14px;
+    text-align: center;
+    padding-inline: 3px;
+  }
+  .finder-folder {
+    display: none !important;
+  }
+  .finder-frame,
+  .show-folders .finder-frame {
+    inset: 51px 0 calc(62px + env(safe-area-inset-bottom));
+    width: calc(100% - 14px);
+  }
+  .maximized .finder-frame {
+    inset: var(--bar) 0 calc(52px + env(safe-area-inset-bottom));
+    width: 100%;
+  }
+  .finder-page {
+    font-size: 15px;
+  }
+  .finder-path {
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .finder-path a {
+    gap: 5px;
+  }
+  .header-container {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .header-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+  }
+  .project-subtitle,
+  .page-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+  .finder-bar .finder-brand {
+    max-width: 26%;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .finder-right {
+    gap: 1px;
+  }
+  .finder-bar .finder-menu:last-of-type {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .finder-bar .finder-brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .finder-lights > * {
+    width: 24px;
+  }
+  .finder-toolbar > button,
+  .finder-toolbar summary {
+    width: 31px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finder-frame {
+    animation: finder-open 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .finder-menu[open] > div {
+    animation: finder-open 0.16s ease-out;
+  }
+  .finder-sidebar a {
+    transition: background 0.16s;
+  }
+  .finder-page {
+    scroll-behavior: smooth;
+  }
+  @keyframes finder-open {
+    from {
+      opacity: 0.2;
+      transform: translateY(6px) scale(0.99);
+    }
+  }
+}
+@media print {
+  html,
+  body {
+    overflow: visible;
+    background: white;
+  }
+  .finder,
+  .finder-frame,
+  .minimized .finder-frame,
+  .finder-page {
+    display: contents;
+  }
+  .finder .finder-ui,
+  .design-dock {
+    display: none !important;
+  }
+}
+
+.finder-toolbar .bi-three-dots {
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.finder:not(.minimized) .finder-restore {
+  display: none;
+}
+@media (min-width: 901px) {
+  .finder-toolbar {
+    touch-action: none;
+  }
+  .maximized .finder-path {
+    padding-right: 360px;
+  }
 }

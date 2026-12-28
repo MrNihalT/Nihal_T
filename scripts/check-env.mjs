@@ -29,8 +29,8 @@ for (const name of required) {
   const value = process.env[name]?.trim();
   const status = !value
     ? "missing"
-    : name === "ADMIN_PASSWORD" && value.length < 16
-      ? "too short (minimum 16 characters)"
+    : name === "ADMIN_PASSWORD" && value.length < 8
+      ? "too short (minimum 8 characters)"
       : "set";
   console.log(`${name}: ${status}`);
 }

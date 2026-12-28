@@ -189,7 +189,9 @@ export default async function Admin({ searchParams }) {
                   <span>{row.display_order}</span>
                   <div>
                     <strong>{row.title}</strong>
-                    <small>{row.case_study ? "Detailed case study" : row.category || row.event_dates}</small>
+                    <small>
+                      {row.case_study?.subtitle ? "Detailed case study" : row.category || row.event_dates}
+                    </small>
                   </div>
                   <small>{(row.is_featured ?? row.is_visible) ? "Published" : "Hidden"}</small> →
                 </a>

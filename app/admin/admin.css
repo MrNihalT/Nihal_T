@@ -1,11 +1,12 @@
 .console {
-  --ink: #182433;
-  --muted: #536781;
-  --rule: #d7dfea;
-  --blue: #174fd5;
-  --paper: #fff;
+  --ink: #ebeaef;
+  --muted: #b4bfbd;
+  --rule: #394548;
+  --accent: #1ce480;
+  --paper: #161b1e;
+  color-scheme: dark;
   color: var(--ink);
-  background: #f5f7fb;
+  background: #101518;
   min-height: 100dvh;
   font:
     15px/1.5 "Manrope Variable",
@@ -15,7 +16,7 @@
   overflow-wrap: anywhere;
 }
 .console a {
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: none;
   font-weight: 650;
 }
@@ -34,7 +35,7 @@
   font: inherit;
   border: 1px solid var(--rule);
   border-radius: 0.52rem;
-  background: white;
+  background: var(--paper);
   color: inherit;
   padding: 0.63rem 0.85rem;
   min-height: 44px;
@@ -48,7 +49,7 @@
   font-weight: 450;
 }
 .console :is(input, textarea, select, button, a, summary):focus-visible {
-  outline: 3px solid #88adff;
+  outline: 3px solid #1ce480;
   outline-offset: 2px;
 }
 .console .code {
@@ -67,8 +68,8 @@
     border-color 0.18s;
 }
 .console button:hover {
-  background: #f3f6fc;
-  border-color: #adbdd3;
+  background: #293436;
+  border-color: #669787;
 }
 .console button:disabled {
   opacity: 0.5;
@@ -78,13 +79,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--blue);
+  background: var(--accent);
   border-color: transparent;
-  color: white;
+  color: #101518;
   white-space: nowrap;
 }
 .console .primary:hover {
-  background: #113da9;
+  background: #65ecaa;
   text-decoration: none;
 }
 .console label {
@@ -118,7 +119,7 @@
   object-fit: cover;
 }
 .console header {
-  background: white;
+  background: var(--paper);
   padding: 0.95rem max(4%, (100% - 1140px)/2);
   border-bottom: 1px solid var(--rule);
 }
@@ -126,18 +127,18 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background-color: #f3f7ff;
+  background-color: #111719;
   background-image:
-    linear-gradient(90deg, #dce5f455 1px, transparent 1px), linear-gradient(#dce5f455 1px, transparent 1px);
+    linear-gradient(90deg, #b0f9d809 1px, transparent 1px), linear-gradient(#b0f9d809 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .signin form {
   width: min(100%, 26rem);
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 1rem;
   padding: clamp(1.25rem, 5vw, 2.3rem);
-  box-shadow: 0 16px 60px #0d336210;
+  box-shadow: 0 16px 60px #0004;
 }
 .signin h1 {
   margin: 1.8rem 0 1rem;
@@ -175,8 +176,8 @@
   border-radius: 0.52rem;
 }
 .console nav a:is(:hover, [aria-current]) {
-  background: #e4edff;
-  color: #1147c4;
+  background: #15332b;
+  color: #1ce480;
   text-decoration: none;
 }
 .console .title {
@@ -185,14 +186,14 @@
 }
 .console .notice {
   padding: 0.8rem 1rem;
-  background: #e5edff;
+  background: #1c342b;
   border-radius: 0.5rem;
-  color: #1544a5;
+  color: #99ffcc;
 }
 .console :is(fieldset, .records, .upload, .version) {
   margin: 0;
   min-width: 0;
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 0.85rem;
   padding: clamp(1rem, 3vw, 2rem);
@@ -212,7 +213,7 @@
   border-top: 1px solid var(--rule);
 }
 .console .records a:hover {
-  background: #f3f7ff;
+  background: #111719;
   text-decoration: none;
 }
 .console .records a > small {
@@ -242,7 +243,7 @@
   margin: 0;
   width: 21px;
   min-height: 21px;
-  accent-color: var(--blue);
+  accent-color: var(--accent);
 }
 .console .group {
   border: 1px solid var(--rule);
@@ -253,7 +254,7 @@
 }
 .console .group > summary span {
   float: right;
-  color: var(--blue);
+  color: var(--accent);
   font: 14px monospace;
 }
 .console .entry {
@@ -270,11 +271,11 @@
   min-width: 0;
 }
 .console .danger {
-  color: #ac2538;
+  color: #ff858a;
 }
 .console .add {
   margin: 1rem;
-  color: var(--blue);
+  color: var(--accent);
 }
 .console .study {
   margin-top: 1.3rem;
@@ -288,7 +289,7 @@
   position: sticky;
   bottom: 0;
   padding: 0.8rem 0;
-  background: #f5f7fbf5;
+  background: #101518f5;
   backdrop-filter: blur(12px);
 }
 .console .savebar span {
@@ -326,7 +327,7 @@
   }
   .console .mobile-sections summary {
     padding: 0.8rem 1rem;
-    color: var(--blue);
+    color: var(--accent);
   }
   .console .mobile-sections nav {
     position: static;
@@ -379,4 +380,19 @@
   .console .primary {
     padding-inline: 0.7rem;
   }
+}
+
+.console :is(input:not([type="checkbox"]), textarea, select) {
+  background: #101517;
+}
+.console .records a:hover {
+  background: #202a2c;
+}
+.console .primary:hover {
+  background: #65ecaa;
+  color: #101518;
+}
+
+.console .study > .toggle {
+  margin-top: 1.25rem;
 }

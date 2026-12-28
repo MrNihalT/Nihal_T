@@ -9,6 +9,8 @@ import {
   achievementFields,
   emptyRecord,
   validate,
+  projectDetails,
+  contributorsFor,
   readStudy,
   InputError,
   slugify,
@@ -116,4 +118,17 @@ test("contact artwork escapes edited labels and uses the profile and social link
   const back = decodeURIComponent(cards[0].back);
   assert.match(back, /A &lt;B&gt; &amp; Co/);
   assert.match(back, /linkedin.com\/in\/mrnihalt/);
+});
+
+test("project credits can be edited without requiring a detailed write-up", () => {
+  const contributor = ["Developer", "", "Backend", "", "https://example.com"];
+  const brief = projectDetails(null, [contributor]);
+  assert.deepEqual(brief, { team: [contributor] });
+  const detailed = projectDetails(caseStudies.get("opspilot"), brief.team);
+  assert.deepEqual(detailed.team, [contributor]);
+  assert.deepEqual(projectDetails(null, detailed.team), brief);
+  assert.equal(projectDetails(null, []), null);
+  assert.deepEqual(contributorsFor(null), []);
+  assert.throws(() => projectDetails(null, [["Name", "bad name", "", "", ""]]), InputError);
+  assert.throws(() => projectDetails(null, [["Name", "", "", "", "javascript:alert(1)"]]), InputError);
 });

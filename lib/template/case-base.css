@@ -1268,3 +1268,7 @@ code,
         width: 100%;
     }
 }
+
+/* Other designs and the HTML fallback use the document directly. */
+.finder, .finder-frame, .finder-page { display: contents; }
+.finder-ui { display: none; }

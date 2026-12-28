@@ -1,0 +1,286 @@
+html:has(.first-view[open]) {
+  overflow: hidden;
+}
+html:not(.js) body:has(.first-view[open]) {
+  animation: none;
+  visibility: visible;
+}
+.first-view::backdrop {
+  background: #f4f4f1;
+}
+.first-view {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: #f4f4f1;
+  color: #1b1d20;
+  padding: 0;
+  font:
+    15px/1.35 "Manrope Variable",
+    sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.first-view[open] {
+  display: flex;
+}
+.first-wrap {
+  width: min(92%, 710px);
+  margin: auto;
+  padding: clamp(20px, 4vh, 48px) 0;
+  text-align: center;
+}
+.first-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.first-person img {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 4px #0002;
+}
+.first-person span,
+.first-grid small,
+.first-view p {
+  display: block;
+  font-size: 13px;
+  color: #5b6168;
+  font-weight: 500;
+}
+.first-view h2 {
+  outline: none;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 750;
+  letter-spacing: -0.054em;
+  margin: clamp(15px, 3vh, 30px) 0;
+}
+.first-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.65vw, 20px);
+}
+.first-grid button {
+  background: white;
+  font: inherit;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+  color: #18191b;
+  overflow: hidden;
+  border: 1px solid #15191421;
+  border-radius: 17px;
+  padding: 6px;
+  box-shadow: 0 3px 4px #1b252a06;
+  transition:
+    transform 0.24s,
+    box-shadow 0.24s,
+    border-color 0.24s;
+}
+.first-grid button:focus-visible {
+  outline: 3px solid #155dcc;
+  outline-offset: 3px;
+}
+.first-grid button:is(:hover, :focus-visible) {
+  border-color: #697582;
+  box-shadow: 0 10px 22px #22292e14;
+  transform: translateY(-3px);
+}
+.first-grid button > span {
+  padding: 12px 10px 8px;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.first-grid small {
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.first-grid button > svg {
+  margin-right: 12px;
+}
+.first-view p {
+  margin-top: 24px;
+}
+.first-art {
+  grid-column: 1/-1;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 2.16;
+  width: 100%;
+  container-type: inline-size;
+}
+.first-art > div {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.first-grid button:hover .first-art > div {
+  transform: scale(1.04);
+}
+.first-art svg {
+  width: 100%;
+  height: 100%;
+}
+.preview-plan {
+  background-color: #063777;
+  color: #caf5ff;
+  background-image:
+    linear-gradient(#54bff42e 1px, transparent 1px), linear-gradient(90deg, #54bff42e 1px, transparent 1px);
+  background-size: 4cqw 4cqw;
+}
+.preview-os {
+  background: #3872c8 url("/portfolio/assets/green-hill.jpg") center/cover;
+  font: 600 2cqw/1.8 system-ui;
+}
+.preview-os > div {
+  background: #fff9;
+  padding-inline: 2.5cqw;
+}
+.preview-os span {
+  display: block;
+  width: 6.7cqw;
+  height: 4.9cqw;
+  border-radius: 0.8cqw;
+  margin: 4.5cqw 0 0 5cqw;
+  background: linear-gradient(#b0eeff, #51bafa);
+  box-shadow:
+    0 -1px #e7fcff,
+    0 1px 2px #16325588;
+}
+.preview-os span:before {
+  content: "";
+  display: block;
+  width: 3cqw;
+  height: 1.1cqw;
+  background: #5bc2ff;
+  transform: translateY(-1.25cqw);
+  border-radius: 0.4cqw 0.4cqw 0 0;
+}
+.preview-os footer {
+  position: absolute;
+  bottom: 1.6cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.6cqw;
+  padding: 1cqw 1.6cqw;
+  background: #ffffff80;
+  border-radius: 1.8cqw;
+}
+.preview-os i {
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 1cqw;
+}
+.preview-shell {
+  background: linear-gradient(120deg, #636478, #292b39);
+  display: grid;
+  place-items: center;
+  color: #eeefed;
+  font:
+    2.95cqw/1.38 "Fira Code Variable",
+    monospace;
+}
+.preview-shell > div {
+  background: #1b1b1d;
+  width: 82%;
+  border-radius: 2cqw;
+  box-shadow:
+    0 6px 18px #0004,
+    inset 0 0 0 1px #ffffff30;
+  padding: 0 4cqw 3cqw;
+}
+.preview-shell header {
+  background: #3f3f42;
+  border-radius: 2cqw 2cqw 0 0;
+  padding: 1.5cqw 3cqw;
+  margin: 0 -4cqw 2cqw;
+  color: #d0d0d0;
+  font-size: 2.4cqw;
+}
+.preview-shell i {
+  display: inline-block;
+  height: 2.1cqw;
+  width: 2.1cqw;
+  border-radius: 50%;
+  background: #ff6059;
+  margin-right: 1cqw;
+}
+.preview-shell i:nth-child(2) {
+  background: #ffbd44;
+}
+.preview-shell i:nth-child(3) {
+  background: #28c840;
+}
+.preview-shell b {
+  color: #80d6ad;
+}
+.preview-shell em {
+  font-style: normal;
+  color: #92b6ee;
+}
+@media (max-width: 560px) {
+  .first-wrap {
+    width: 91%;
+  }
+  .first-grid {
+    gap: 10px;
+  }
+  .first-grid button {
+    border-radius: 12px;
+    padding: 4px;
+  }
+  .first-grid button > span {
+    font-size: 15px;
+    padding: 10px 6px 6px;
+  }
+  .first-grid small {
+    font-size: 11px;
+  }
+  .first-grid button > svg {
+    display: none;
+  }
+  .first-art {
+    border-radius: 9px;
+    aspect-ratio: 1.26;
+  }
+  .preview-shell {
+    font-size: 3.5cqw;
+  }
+  .preview-os span {
+    margin: 8cqw 0 0 7cqw;
+    width: 11cqw;
+    height: 8cqw;
+  }
+  .preview-plan svg {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .first-wrap {
+    animation: first-in 0.38s ease-out both;
+  }
+  @keyframes first-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .first-grid button,
+  .first-art > div {
+    transition: none !important;
+    transform: none !important;
+  }
+}

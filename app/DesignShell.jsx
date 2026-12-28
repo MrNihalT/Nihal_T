@@ -1,3 +1,4 @@
+import "./chooser.css";
 import { registry } from "../lib/template/design-registry";
 import KeralaClock from "./KeralaClock";
 import Portfolio from "./Portfolio";
@@ -48,7 +49,7 @@ export default function DesignShell({ content, person = content?.person, childre
           <span>Surprise me</span>
         </button>
       </aside>
-      <Portfolio content={content} />
+      <Portfolio person={person} content={content} />
     </>
   );
 }

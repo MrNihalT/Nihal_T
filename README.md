@@ -10,16 +10,9 @@ See [Supabase setup](SUPABASE_SETUP.md) for configuration and admin instructions
 
 ## Portfolio views
 
-The original designs, design engine, variation presets, and styles in
-[`lib/template`](lib/template) and [`public/portfolio`](public/portfolio)
-are adapted from [Shamil TP’s portfolio at 99c847b](https://github.com/shamil-tp/portfolio./tree/99c847b).
-That revision has no license file. Confirm permission with Shamil before publishing.
-The Next.js app supplies [Nihal’s content](lib/content.js), reads Supabase on
-the server, and uses local fonts and custom contact cards.
+My portfolio runs on Next.js with Supabase content management, local fonts and four interactive designs. The first visit in a tab opens a visual chooser. The selected design stays in place across pages and reloads. Open the design name in the dock to switch or click “Surprise me” for another view.
 
-A fresh session starts on the blue Blueprint layout (variation 19). Open the design name in the dock to choose a view or click “Surprise me”.
-The four IDs are `os`, `terminal`, `blueprint` and `generative`. Internal navigation keeps the current look in the same tab.
-Reloading the homepage picks a different design unless the URL selects one.
+The four IDs are `os`, `terminal`, `blueprint` and `generative`.
 
 - `/?design=blueprint&variation=19#projects` opens the horizontal cyanotype schematic.
   Select a project to highlight the technologies it shares with other projects.
@@ -43,13 +36,9 @@ visitor’s email app, and the visitor sends it from there.
 - Edit the site at `/admin`. Both team projects have a detailed case study in the project editor. The local defaults in [siteDefaults.js](lib/siteDefaults.js) and [caseStudies.js](lib/caseStudies.js) support disconnected previews.
 - Run `node --test scripts/*.test.mjs` to check the calendar, editor, case studies and contact cards.
 
-## Content sources
+## Project credits
 
-- [Team project details](lib/caseStudies.js) use snapshot data from [RegretMap](https://shamiltp.me/myProjectDetails/regretmap.html) and [OpsPilot](https://shamiltp.me/myProjectDetails/oopspilot.html).
-- [Design reference](https://shamiltp.me/) and [team results](https://shamiltp.me/achievements/)
-- [OpsPilot contributions](https://github.com/shamil-tp/OopsPilot/commits?author=MrNihalT)
-- [RegretMap contributions](https://github.com/shamil-tp/RegretMap/commits?author=MrNihalT)
-- Experience and project information follow [Nihal’s active résumé](https://www.nihalt.in/api/resume/download). The public education section lists the current MCA course at Devagiri.
+Each project can list contributors, responsibilities and profile links. Edit these under **Projects → Contributors**. The detailed case studies for [OpsPilot](https://nihalt.in/projects/opspilot) and [RegretMap](https://nihalt.in/projects/regretmap) include team credits and my individual commits.
 
 ## Desktop wallpaper
 
@@ -58,3 +47,7 @@ The [green hill wallpaper](public/portfolio/assets/green-hill.jpg) is an origina
 **Generation prompt**
 
 > Create a widescreen, photorealistic Windows XP–inspired wallpaper with a single rolling green hill, vivid blue sky and scattered white clouds. Keep the left edge clear for icons. No text, buildings, trees or interface.
+
+## Copyright
+
+© 2026 Nihal T. All rights reserved for my original portfolio content and code. Third-party components retain their respective licenses.

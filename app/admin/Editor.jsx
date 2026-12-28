@@ -11,6 +11,8 @@ import {
   slugify,
 } from "../../lib/editor-schema.mjs";
 
+const { team, ...detailsFields } = studyFields;
+const contributorFields = { team };
 function Fields({ fields, value, onChange, projects }) {
   const update = (key, v) => {
     const next = Array.isArray(value) ? [...value] : { ...value };
@@ -79,7 +81,7 @@ function Fields({ fields, value, onChange, projects }) {
                 </div>
               ))}
               <button className="add" type="button" onClick={() => change([...rows, emptyRecord(f.fields)])}>
-                ＋ Add row
+                ＋ {key === "team" ? "Add contributor" : "Add row"}
               </button>
             </details>
           );
@@ -148,9 +150,15 @@ export default function Editor({ kind, initial, projects }) {
       : sections[kind].fields;
   const [value, setValue] = useState(
     () =>
-      initial || {
+      (project && initial
+        ? {
+            ...initial,
+            team: initial.case_study?.team ?? [],
+            case_study: initial.case_study?.subtitle ? initial.case_study : null,
+          }
+        : initial) || {
         ...emptyRecord(fields),
-        ...(project ? { icon: "code-square", category: "Full Stack" } : {}),
+        ...(project ? { icon: "code-square", category: "Full Stack", team: [] } : {}),
       },
   );
   const [dirty, setDirty] = useState(false);
@@ -200,6 +208,12 @@ export default function Editor({ kind, initial, projects }) {
         <Fields fields={fields} value={value} onChange={edit} projects={projects} />
         {project && (
           <div className="study">
+            <Fields
+              fields={contributorFields}
+              value={{ team: value.team }}
+              onChange={({ team }) => edit({ ...value, team })}
+              projects={projects}
+            />
             <label className="toggle">
               <input
                 type="checkbox"
@@ -210,14 +224,14 @@ export default function Editor({ kind, initial, projects }) {
                     !confirm("Remove the detailed case study when you save this project?")
                   )
                     return;
-                  edit({ ...value, case_study: e.target.checked ? emptyRecord(studyFields) : null });
+                  edit({ ...value, case_study: e.target.checked ? emptyRecord(detailsFields) : null });
                 }}
               />
               Detailed case study
             </label>
             {value.case_study && (
               <Fields
-                fields={studyFields}
+                fields={detailsFields}
                 value={value.case_study}
                 onChange={(case_study) => edit({ ...value, case_study })}
                 projects={projects}

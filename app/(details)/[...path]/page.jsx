@@ -1,3 +1,4 @@
+import DesktopFrame from "../DesktopFrame";
 import { freelanceShowcase, githubCard } from "../../../lib/template/render-helpers";
 
 import { notFound } from "next/navigation";
@@ -192,10 +193,17 @@ function StudyArchitecture({ study }) {
           {study.decisions.length > 0 && <Table rows={study.decisions} />}
         </StudySection>
       )}
-      {Boolean(study.teamIntro || study.team.length) && (
-        <StudySection heading="Collaborators">
-          <p>{study.teamIntro}</p>
-          {study.team.map(([name, handle, role, badge, portfolio], i) => (
+    </>
+  );
+}
+
+function Contributors({ people, intro }) {
+  return (
+    <>
+      {Boolean(intro || people.length) && (
+        <StudySection heading="Contributors">
+          {intro && <p>{intro}</p>}
+          {people.map(([name, handle, role, badge, portfolio], i) => (
             <div key={i} className="collab-card collab-card--stacked">
               <div className="row-center">
                 <div className="collab-avatar" aria-hidden="true">
@@ -209,13 +217,15 @@ function StudyArchitecture({ study }) {
                   <h3 className="collab-name">
                     {name} {badge && <span className="role-badge">{badge}</span>}
                   </h3>
-                  <p className="collab-role">{role}</p>
+                  {role && <p className="collab-role">{role}</p>}
                 </div>
               </div>
               <div className="row-wrap">
-                <a className="collab-link" href={"https://github.com/" + handle}>
-                  <i className="bi bi-github" /> {handle}
-                </a>
+                {handle && (
+                  <a className="collab-link" href={"https://github.com/" + handle}>
+                    <i className="bi bi-github" /> {handle}
+                  </a>
+                )}
                 {portfolio && (
                   <a className="collab-link" href={portfolio}>
                     Portfolio ↗
@@ -296,13 +306,10 @@ function CaseStudy({ p, content }) {
                     ["Team result", event.result],
                   ]
                 : []),
-              ...(study
-                ? [
-                    ...study.facts,
-                    ["My role", study.role],
-                    ...(study.team.length ? [["Team", study.team.length + " developers"]] : []),
-                  ]
-                : [["Technologies", p.stack.join(", ")]]),
+              ...(study ? [...study.facts, ["My role", study.role]] : [["Technologies", p.stack.join(", ")]]),
+              ...(p.contributors.length
+                ? [["Contributors", p.contributors.map(([name]) => name).join(", ")]]
+                : []),
               ...(github
                 ? [
                     [
@@ -368,6 +375,7 @@ function CaseStudy({ p, content }) {
           </StudySection>
         )}
         {study && <StudyArchitecture study={study} />}
+        <Contributors people={p.contributors} intro={study?.teamIntro} />
       </div>
       <aside className="sidebar-column">
         {study && <StudySidebar study={study} />}
@@ -592,92 +600,94 @@ export default async function Details({ params }) {
   const { key, project, content, label, title, description } = await details(params);
   return (
     <DesignShell person={content.person}>
-      <nav className="navbar" aria-label="Site">
-        <div className="container nav-container">
-          {project ? (
-            <a href="/projects" className="back-link">
-              <i className="bi bi-arrow-left" /> Back to Projects
-            </a>
-          ) : (
-            <a href="/" className="logo">
-              nihalt<span className="highlight">.in</span>
-            </a>
-          )}
-          <ul className="nav-links">
-            <li>
-              <a href="/">Home</a>
-            </li>
-            {Object.keys(pages)
-              .filter((k) => (project ? k === "contact" : true))
-              .map((k) => (
-                <li key={k}>
-                  <a href={"/" + k} aria-current={key === k ? "page" : undefined}>
-                    {pages[k]}
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </div>
-      </nav>
-      <nav className="breadcrumb" aria-label="Breadcrumb">
-        <div className="container">
-          <ol>
-            <li>
-              <a href="/">Home</a>
-            </li>
-            {project && (
-              <li>
-                <a href="/projects">Projects</a>
-              </li>
+      <DesktopFrame content={content} section={key} label={label} project={project}>
+        <nav className="navbar" aria-label="Site">
+          <div className="container nav-container">
+            {project ? (
+              <a href="/projects" className="back-link">
+                <i className="bi bi-arrow-left" /> Back to Projects
+              </a>
+            ) : (
+              <a href="/" className="logo">
+                nihalt<span className="highlight">.in</span>
+              </a>
             )}
-            <li>
-              <span aria-current="page">{label}</span>
-            </li>
-          </ol>
-        </div>
-      </nav>
-      {project ? (
-        <header className="project-header">
-          <div className="container header-container">
-            <div className="header-icon">
-              <i className={"bi bi-" + project.icon} />
-            </div>
-            <div className="header-info">
-              <h1 className="project-title">{title}</h1>
-              <p className="project-subtitle">{description}</p>
-            </div>
+            <ul className="nav-links">
+              <li>
+                <a href="/">Home</a>
+              </li>
+              {Object.keys(pages)
+                .filter((k) => (project ? k === "contact" : true))
+                .map((k) => (
+                  <li key={k}>
+                    <a href={"/" + k} aria-current={key === k ? "page" : undefined}>
+                      {pages[k]}
+                    </a>
+                  </li>
+                ))}
+            </ul>
           </div>
-        </header>
-      ) : (
-        <header className="page-header">
+        </nav>
+        <nav className="breadcrumb" aria-label="Breadcrumb">
           <div className="container">
-            <h1 className="page-title">{title}</h1>
-            <p className="page-subtitle">{description}</p>
+            <ol>
+              <li>
+                <a href="/">Home</a>
+              </li>
+              {project && (
+                <li>
+                  <a href="/projects">Projects</a>
+                </li>
+              )}
+              <li>
+                <span aria-current="page">{label}</span>
+              </li>
+            </ol>
           </div>
-        </header>
-      )}
-      <main id="main" className="main-content">
-        <div className={key === "projects" && !project ? "container" : "container content-grid"}>
-          {project ? (
-            <CaseStudy p={project} content={content} />
-          ) : (
-            <Subpage section={key} content={content} />
-          )}
-        </div>
-      </main>
-      <footer className="footer">
-        <div className="container">
-          <p>
-            © {new Date().getFullYear()} {content.person.name} · <a href="/">nihalt.in</a>
-            {Object.keys(pages).map((k) => (
-              <Fragment key={k}>
-                {" "}
-                · <a href={"/" + k}>{pages[k]}</a>
-              </Fragment>
-            ))}
-          </p>
-        </div>
-      </footer>
+        </nav>
+        {project ? (
+          <header className="project-header">
+            <div className="container header-container">
+              <div className="header-icon">
+                <i className={"bi bi-" + project.icon} />
+              </div>
+              <div className="header-info">
+                <h1 className="project-title">{title}</h1>
+                <p className="project-subtitle">{description}</p>
+              </div>
+            </div>
+          </header>
+        ) : (
+          <header className="page-header">
+            <div className="container">
+              <h1 className="page-title">{title}</h1>
+              <p className="page-subtitle">{description}</p>
+            </div>
+          </header>
+        )}
+        <main id="main" className="main-content">
+          <div className={key === "projects" && !project ? "container" : "container content-grid"}>
+            {project ? (
+              <CaseStudy p={project} content={content} />
+            ) : (
+              <Subpage section={key} content={content} />
+            )}
+          </div>
+        </main>
+        <footer className="footer">
+          <div className="container">
+            <p>
+              © {new Date().getFullYear()} {content.person.name} · <a href="/">nihalt.in</a>
+              {Object.keys(pages).map((k) => (
+                <Fragment key={k}>
+                  {" "}
+                  · <a href={"/" + k}>{pages[k]}</a>
+                </Fragment>
+              ))}
+            </p>
+          </div>
+        </footer>
+      </DesktopFrame>
     </DesignShell>
   );
 }
